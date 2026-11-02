@@ -2,14 +2,55 @@
 const flowers = [
  ['tulip','Pink Tulip',8,'hero','Crochet'],['rose','Blush Rose',9,'hero','Crochet'],['peony','Peony',10,'hero','Crochet'],['lily','Lily',10,'hero','Crochet'],['sunflower','Sunflower',9,'hero','Crochet'],['hydrangea','Hydrangea',9,'hero','Crochet'],['daisy','White Daisy',6,'accent','Fuzzy Stem'],['breath',"Baby’s Breath",4,'accent','Fuzzy Stem'],['lavender','Lavender Sprig',5,'accent','Fuzzy Stem'],['eucalyptus','Eucalyptus',4,'foliage','Fuzzy Stem'],['olive','Olive Leaf',4,'foliage','Fuzzy Stem'],['fern','Fern',4,'foliage','Fuzzy Stem']
 ].map(([id,name,price,group,material],index)=>({id,name,price,group,material,index}));
-const wraps=[['pink','Cream Pink','#e6bac0'],['sage','Sage Green','#aeb78d'],['lavender','Lavender','#c7bed7'],['ivory','Ivory','#e8dcc5']];
-const ribbons=[['pink','Organza Pink','#d099a4'],['ivory','Satin Ivory','#dfd1b4'],['sage','Satin Sage','#98a276'],['lavender','Lilac Silk','#b2a0bf']];
+// New crochet assets inspired by the four customer-supplied bouquet references.
+const referenceFlowers=[
+ ['rose-pink','Pink Rose',9,'hero',150],['rose-blue','Blue Rose',9,'hero',150],['rose-yellow','Butter Rose',9,'hero',150],['carnation-ivory','Ivory Carnation',9,'hero',150],
+ ['tulip-pink','Blush Tulip',8,'hero',112],['tulip-blue','Blue Tulip',8,'hero',112],['tulip-yellow','Butter Tulip',8,'hero',112],['tulip-ivory','Ivory Tulip',8,'hero',112],
+ ['cosmos-pink','Pink Cosmos',7,'hero',145],['cosmos-yellow','Yellow Cosmos',7,'hero',145],['ruffle-blue','Blue Ruffle',7,'hero',145],['cosmos-ivory','Ivory Cosmos',7,'hero',145],
+ ['spray-pink','Pink Blossom Spray',5,'accent',130],['spray-cream','Cream Blossom Spray',5,'accent',130],['cluster-white','White Flower Cluster',6,'accent',155],['buds-yellow','Butter Bud Spray',5,'accent',115],
+ ['leaf-sage','Sage Leaf Branch',4,'foliage',125],['leaf-long','Long Crochet Leaf',4,'foliage',85],['daisy-crochet','Crochet White Daisy',6,'accent',110],['daisy-butter','Butter Daisy',6,'accent',115]
+].map(([id,name,price,group,width],index)=>({id,name,price,group,width,index,material:'Crochet',collection:'reference'}));
+flowers.push(...referenceFlowers);
+function referenceRecipe(wrap,ribbon,stems){
+ const counts={},positions={},artwork={},layerOrder=[];
+ for(const [id,x,y,width=130,height=220] of stems){const key=`${id}-${counts[id]||0}`;counts[id]=(counts[id]||0)+1;positions[key]={x,y};artwork[key]={width,height};layerOrder.push(key);}
+ return {counts,positions,artwork,layerOrder,wrap,ribbon};
+}
+const referencePresets={
+ 'pink-keepsake':referenceRecipe('mesh','blush-thread',[
+ ['leaf-sage',215,115,115,230],['leaf-sage',285,242,115,200],['cosmos-ivory',131,173,90,160],['cosmos-ivory',149,130,85,155],
+ ['tulip-pink',290,155,115,215],['spray-pink',223,180,135,215],['spray-pink',322,230,110,190],
+ ['rose-pink',179,238,158,235],['rose-pink',269,259,155,235],['cluster-white',213,291,175,180]]),
+ 'blue-vanilla':referenceRecipe('gingham','organza',[
+ ['leaf-sage',155,120,145,230],['leaf-sage',308,204,110,190],['tulip-blue',293,142,135,220],
+ ['rose-yellow',206,191,80,135],['rose-yellow',244,205,80,135],['rose-yellow',285,220,80,135],['rose-yellow',316,254,80,135],
+ ['carnation-ivory',143,220,155,230],['spray-cream',152,275,135,200],['rose-blue',241,272,170,235]]),
+ 'pastel-meadow':referenceRecipe('butter-paper','sage-thread',[
+ ['leaf-sage',128,121,135,240],['leaf-sage',306,194,130,215],['cosmos-ivory',232,171,140,205],
+ ['cosmos-yellow',131,188,135,205],['ruffle-blue',286,150,135,210],['cosmos-pink',213,178,155,220],
+ ['ruffle-blue',177,235,140,205],['cosmos-pink',291,242,140,210],['rose-pink',123,273,155,225],['cluster-white',233,293,180,190]]),
+ 'lemon-garden':referenceRecipe('lace-paper','lace',[
+ ['leaf-sage',132,122,115,210],['leaf-long',222,104,80,240],['leaf-long',309,134,80,230],
+ ['tulip-ivory',112,174,105,190],['tulip-yellow',307,177,108,190],['buds-yellow',230,141,115,200],
+ ['spray-cream',245,204,130,200],['cosmos-yellow',164,214,135,210],['daisy-crochet',185,158,88,150],['daisy-crochet',187,205,86,155],['daisy-crochet',237,217,86,150],
+ ['daisy-butter',329,232,113,180],['cosmos-ivory',219,251,135,195],['rose-yellow',155,281,145,200],['rose-yellow',253,288,145,200],['spray-cream',208,295,140,165],['buds-yellow',315,290,100,170]])
+};
+const wraps=[['pink','Cream Pink','#e6bac0'],['sage','Sage Green','#aeb78d'],['lavender','Lavender','#c7bed7'],['ivory','Ivory','#e8dcc5'],['mesh','Natural Mesh','#c8a47a'],['gingham','Ivory Gingham','#eeece4'],['butter-paper','Butter Tissue','#e8dda9'],['lace-paper','Cream & Lace','#e9e2c9']];
+const ribbons=[['pink','Organza Pink','#d099a4'],['ivory','Satin Ivory','#dfd1b4'],['sage','Satin Sage','#98a276'],['lavender','Lilac Silk','#b2a0bf'],['blush-thread','Blush Satin','#dcb5bd'],['organza','White Organza','#f2efe4'],['sage-thread','Sage Satin','#a2ae79'],['lace','Ivory Lace','#e7dec7']];
 const presets={blush:{counts:{tulip:1,rose:1,daisy:2,lavender:3,eucalyptus:2},wrap:'pink',ribbon:'pink'},sunshine:{counts:{sunflower:3,lily:1,daisy:2,olive:2},wrap:'ivory',ribbon:'ivory'},meadow:{counts:{hydrangea:1,lavender:3,breath:2,fern:2,eucalyptus:1},wrap:'sage',ribbon:'sage'}};
+Object.assign(presets,referencePresets);
 const $=selector=>document.querySelector(selector);
-let state={...structuredClone(presets.blush),message:'A little bouquet\nfor a brighter day ♡',seed:0,positions:{},layerOrder:[],artwork:{}};
-let category='all',material='all',activePreset='blush',bag=[];
+const defaultPreset='pink-keepsake';
+let state={...structuredClone(presets[defaultPreset]),message:'A little bouquet\nfor a brighter day ♡',seed:0};
+let collection='reference',category='all',material='all',activePreset=defaultPreset,bag=[];
 const storageKey='uzuki-bouquet-studio-v1';
-const spriteStyle=f=>`background-position:${(f.index%4)*100/3}% ${Math.floor(f.index/4)*50}%`;
+// The generated sheet has uneven row spacing; crop each row without clipping leaves.
+const referenceRows=[[0,302],[302,262],[564,270],[834,244],[1078,324]];
+const spriteStyle=f=>{
+ if(f.collection!=='reference')return `background-position:${(f.index%4)*100/3}% ${Math.floor(f.index/4)*50}%`;
+ const [top,height]=referenceRows[Math.floor(f.index/4)];
+ return `background-image:url('assets/flowers/reference-crochet-v1.png');background-size:400% ${1402/height*100}%;background-position:${(f.index%4)*100/3}% ${top/(1402-height)*100}%;--tile-ratio:${height/280.5};--head-anchor:${f.group==='foliage'?.2:.35}`;
+};
 const total=()=>flowers.reduce((sum,f)=>sum+f.price*(state.counts[f.id]||0),0);
 const count=()=>Object.values(state.counts).reduce((a,b)=>a+b,0);
 const announce=text=>{$('#status').textContent=text;};
@@ -24,18 +65,18 @@ function read(key){try{return JSON.parse(localStorage.getItem(key));}catch{retur
 function write(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{announce('Browser storage is unavailable. Your current design is still here.');return false;}}
 function renderCatalog(){
  $('#catalog').innerHTML=['hero','accent','foliage'].map(group=>{
- const items=flowers.filter(f=>f.group===group&&(category==='all'||category===group)&&(material==='all'||material===f.material));
+ const items=flowers.filter(f=>f.group===group&&(collection==='all'||f.collection===collection)&&(category==='all'||category===group)&&(material==='all'||material===f.material));
  if(!items.length)return '';
- return `<section class="catalog-group"><h3>${{hero:'Hero Flowers',accent:'Accent Flowers',foliage:'Foliage & Greenery'}[group]}</h3><div class="flower-grid">${items.map(f=>`<article class="flower-card"><button class="flower-image" data-add="${f.id}" aria-label="Add ${f.name}, $${f.price}"><span class="sprite" style="${spriteStyle(f)}"></span></button><span class="flower-name">${f.name.replace('Pink ','').replace('Blush ','').replace('White ','').replace(' Sprig','')}</span><span class="flower-price">$${f.price}</span><button class="add-flower" data-add="${f.id}" aria-label="Add ${f.name}">+</button></article>`).join('')}</div></section>`;
+ return `<section class="catalog-group"><h3>${{hero:'Hero Flowers',accent:'Accent Flowers',foliage:'Foliage & Greenery'}[group]}</h3><div class="flower-grid">${items.map(f=>`<article class="flower-card"><button class="flower-image" data-add="${f.id}" aria-label="Add ${f.name}, $${f.price}"><span class="sprite" style="${spriteStyle(f)}"></span></button><span class="flower-name">${f.name}</span><span class="flower-price">$${f.price}</span><button class="add-flower" data-add="${f.id}" aria-label="Add ${f.name}">+</button></article>`).join('')}</div></section>`;
  }).join('')||'<p class="intro">No flowers in this material. Try another filter.</p>';
 }
 function renderSwatches(){
  for(const [type,options] of [['wrap',wraps],['ribbon',ribbons]]){
- $(`#${type}-options`).innerHTML=options.map(([id,name,color])=>`<button class="swatch" data-${type}="${id}" aria-label="${name} ${type}" aria-pressed="${state[type]===id}"><span class="swatch-art"><span class="${type}-sample" style="--color:${color}">${type==='ribbon'?'୨୧':''}</span></span>${name}</button>`).join('');
+ $(`#${type}-options`).innerHTML=options.map(([id,name,color])=>`<button class="swatch" data-${type}="${id}" aria-label="${name} ${type}" aria-pressed="${state[type]===id}"><span class="swatch-art"><span class="${type}-sample" data-finish="${id}" style="--color:${color}">${type==='ribbon'?'୨୧':''}</span></span>${name}</button>`).join('');
  }
 }
 // Stable per-instance candidates; nearby flowers can move to resolve overlap.
-const stemProfiles={tulip:112,rose:150,peony:168,lily:162,sunflower:158,hydrangea:166,daisy:135,breath:145,lavender:100,eucalyptus:128,olive:118,fern:144};
+const stemProfiles={tulip:112,rose:150,peony:168,lily:162,sunflower:158,hydrangea:166,daisy:135,breath:145,lavender:100,eucalyptus:128,olive:118,fern:144,...Object.fromEntries(referenceFlowers.map(f=>[f.id,f.width]))};
 // Starting design preferences, ready to tune with florist feedback.
 const arrangementRules={
  headBounds:{left:80,right:360,top:95,bottom:295},keyboardStep:6,
@@ -59,7 +100,7 @@ function stemKeys(counts){return flowers.flatMap(f=>Array.from({length:counts[f.
 function cleanOrder(order,counts){const valid=new Set(stemKeys(counts));return Array.isArray(order)?[...new Set(order.filter(key=>valid.has(key)))]:[];}
 function cleanArtwork(artwork,counts){
  const result={};for(const key of stemKeys(counts)){const size=artwork?.[key];
- if(size&&Number.isFinite(size.width)&&size.width>=80&&size.width<=200&&Number.isFinite(size.height)&&size.height>=100&&size.height<=500)result[key]={width:size.width,height:size.height};}
+ if(size&&Number.isFinite(size.width)&&size.width>=50&&size.width<=200&&Number.isFinite(size.height)&&size.height>=100&&size.height<=500)result[key]={width:size.width,height:size.height};}
  return result;
 }
 function arrangementSnapshot(){return {seed:state.seed,counts:structuredClone(state.counts),positions:structuredClone(state.positions||{}),layerOrder:[...(state.layerOrder||[])],artwork:structuredClone(state.artwork||{}),selectedStem};}
@@ -146,12 +187,68 @@ function bouquetLayout(counts,seed){
  y+=(x-220)*(arrangementRules.lean.minimum+noise('lean',seed)*arrangementRules.lean.variation);
  const rootX=220+(r(4)-.5)*14,rootY=425+(r(5)-.5)*8;
  const dx=x-rootX,dy=rootY-y;
- const height=Math.hypot(dx,dy)/.76;
+ const height=f.collection==='reference'?Math.max(160,stemProfiles[f.id]*1.65):Math.hypot(dx,dy)/.76;
  layout.push({key,f,x,y,rootX,rootY,height,width:stemProfiles[f.id]*(.94+r(6)*.12),angle:Math.atan2(dx,dy)*180/Math.PI,
  depth:f.group==='foliage'?Math.round(5+r(7)*12):Math.round(y)+(f.group==='hero'?100:0)});
  }
  }
  return layout;
+}
+// Arrange the existing stems by role while preserving their individual artwork sizes.
+function autoArrange(){
+ if(!count())return false;
+ const before=arrangementSnapshot();freezePositions();
+ // Match the nearest authored recipe by material quantities, independent of current positions.
+ const matches=Object.values(referencePresets).map(recipe=>{
+ let shared=0,union=0;
+ for(const f of flowers){shared+=Math.min(state.counts[f.id]||0,recipe.counts[f.id]||0);union+=Math.max(state.counts[f.id]||0,recipe.counts[f.id]||0);}
+ return {recipe,score:shared/union};
+ }).sort((a,b)=>b.score-a.score);
+ const template=matches[0].score>=.5?matches[0].recipe:null;
+ const patternSeed=template?0:1;
+ const items=displayedLayout(),placed=[];
+ const tall=f=>f.id.includes('tulip')||f.id==='lavender';
+ const rank=f=>f.group==='foliage'?0:tall(f)?1:f.group==='hero'?2:3;
+ // Keep authored focal points and overlaps; only new stems need a free pocket.
+ for(const item of items){const point=template?.positions[item.key];if(point)placed.push({...item,...point});}
+ items.sort((a,b)=>rank(a.f)-rank(b.f)||b.width-a.width||a.key.localeCompare(b.key));
+ for(const item of items){
+ if(template?.positions[item.key])continue;
+ const role=rank(item.f);
+ let best=null,bestScore=Infinity;
+ for(let attempt=0;attempt<90;attempt++){
+ const phase=attempt*2.399963+noise(item.key,patternSeed)*Math.PI*2;
+ const radius=Math.sqrt((attempt+.5)/90);
+ const x=220+Math.cos(phase)*radius*(role===2?100:127);
+ const centerY=role===0?156:role===1?146:role===2?237:220;
+ const y=Math.max(102,Math.min(292,centerY+Math.sin(phase)*radius*(role===2?57:role<2?45:85)));
+ // Foliage frames the crown; focal blooms sit lower, fillers occupy the gaps.
+ let score=role===0?Math.max(0,65-Math.abs(x-220))*3:0;
+ score+=Math.hypot(x-220,(y-centerY)*.8)*.08;
+ score+=noise(item.key+'-'+attempt,patternSeed)*8;
+ for(const other of placed){
+ const distance=Math.hypot(x-other.x,(y-other.y)*1.12);
+ const clearance=(item.width+other.width)*(role===0?.22:role===2?.27:.21);
+ score+=Math.max(0,clearance-distance)**2*(rank(other.f)===0?.25:1);
+ }
+ if(score<bestScore){bestScore=score;best={...item,x,y};}
+ }
+ placed.push(best);
+ }
+ const positions=Object.fromEntries(placed.map(p=>[p.key,{x:p.x,y:p.y}]));
+ const depth=p=>{
+ if(!template)return rank(p.f)===0?-1000:p.y;
+ const index=template.layerOrder.indexOf(p.key);if(index>=0)return index*100;
+ if(p.f.group==='foliage')return -100;
+ const neighbors=placed.filter(other=>template.positions[other.key]&&other.f.group!=='foliage');
+ const nearest=neighbors.sort((a,b)=>Math.abs(a.y-p.y)-Math.abs(b.y-p.y))[0];
+ return nearest?template.layerOrder.indexOf(nearest.key)*100+(p.y>=nearest.y?50:-50):1000;
+ };
+ const layerOrder=placed.sort((a,b)=>depth(a)-depth(b)||a.key.localeCompare(b.key)).map(p=>p.key);
+ const unchanged=state.seed===patternSeed&&layerOrder.every((key,i)=>state.layerOrder?.[i]===key)&&placed.every(p=>state.positions?.[p.key]?.x===p.x&&state.positions?.[p.key]?.y===p.y);
+ if(unchanged)return false;
+ rememberArrangement(before);state.seed=patternSeed;state.positions=positions;state.layerOrder=layerOrder;
+ selectedStem=null;selectionLift=false;activePreset='';return true;
 }
 function renderArrangement(){
  const container=$('#stems'),layout=displayedLayout();
@@ -160,12 +257,12 @@ function renderArrangement(){
  for(const item of layout){
  let el=remaining.get(item.key);
  if(!el){el=document.createElement('div');el.className='stem';el.dataset.key=item.key;
- const sprite=document.createElement('div');sprite.className='sprite';sprite.style.cssText=spriteStyle(item.f);el.append(sprite);
+ const sprite=document.createElement('div');sprite.className='sprite'+(item.f.collection==='reference'?' reference-sprite':'');sprite.style.cssText=spriteStyle(item.f);el.append(sprite);
  const handle=document.createElement('button');handle.className='stem-handle';handle.type='button';handle.dataset.stem=item.key;
  handle.setAttribute('aria-label',`Move ${item.f.name} ${Number(item.key.split('-').pop())+1}`);
  handle.setAttribute('aria-describedby','arrange-help');el.append(handle);container.append(el);}
  remaining.delete(item.key);
- el.classList.toggle('is-selected',selectedStem===item.key);el.classList.toggle('is-dragging',drag?.key===item.key);
+ el.classList.toggle('is-selected',selectedStem===item.key);el.classList.toggle('is-dragging',drag?.key===item.key&&drag.moved);
  el.querySelector('.stem-handle').setAttribute('aria-pressed',String(selectedStem===item.key));
  el.style.cssText=`--head-x:${item.x}px;--head-y:${item.y}px;--stem-length:${item.stemLength}px;--height:${item.height}px;--width:${item.width}px;--angle:${item.angle}deg;z-index:${selectedStem===item.key&&selectionLift?1000:item.depth}`;
  }
@@ -185,6 +282,7 @@ function render(){
  $('#save').disabled=!count();
  $('#shuffle').disabled=!count();
  $('#arrangement').hidden=!count();$('#empty-stage').hidden=!!count();
+ $('#arrangement').dataset.wrap=state.wrap;$('#arrangement').dataset.ribbon=state.ribbon;
  $('#arrangement').style.setProperty('--wrap',wraps.find(w=>w[0]===state.wrap)[2]);
  $('#arrangement').style.setProperty('--ribbon',ribbons.find(r=>r[0]===state.ribbon)[2]);
  renderArrangement();
@@ -205,43 +303,80 @@ document.addEventListener('click',e=>{
  if(b.dataset.wrap||b.dataset.ribbon){const type=b.dataset.wrap?'wrap':'ribbon';state[type]=b.dataset[type];activePreset='';render();}
  if(b.dataset.jump){const el=$(`#${b.dataset.jump}`);el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'});el.querySelector('button').focus({preventScroll:true});}
  if(b.dataset.view){document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#stage').hidden=b.dataset.view!=='preview';$('#preview-list').hidden=b.dataset.view!=='list';}
- if(b.dataset.preset){arrangementHistory=[];selectedStem=null;activePreset=b.dataset.preset;state={...state,...structuredClone(presets[activePreset]),seed:0,positions:{},layerOrder:[],artwork:{}};render();announce('A fresh starting point. Make it your own.');}
+ if(b.dataset.preset){arrangementHistory=[];selectedStem=null;activePreset=b.dataset.preset;state={...state,seed:0,positions:{},layerOrder:[],artwork:{},...structuredClone(presets[activePreset])};render();announce('A fresh starting point. Make it your own.');}
 });
+$('#collection-filter').onchange=event=>{collection=event.target.value;renderCatalog();};
 $('#clear').onclick=()=>{arrangementHistory=[];selectedStem=null;state.counts={};state.positions={};state.layerOrder=[];state.artwork={};activePreset='';render();announce('A fresh canvas. Add a flower to begin.');};
-$('#reset').onclick=()=>{arrangementHistory=[];selectedStem=null;state={...state,...structuredClone(presets.blush),seed:0,positions:{},layerOrder:[],artwork:{}};activePreset='blush';$('#arrangement').style.setProperty('--zoom',1);$('#zoom').setAttribute('aria-pressed','false');render();announce('Returned to the Blush garden arrangement.');};
-$('#shuffle').onclick=()=>{rememberArrangement();state.seed=(state.seed+1)%100;state.positions={};state.layerOrder=[];state.artwork={};selectedStem=null;render();announce('A new arrangement. Undo brings your previous placement back.');};
+$('#reset').onclick=()=>{arrangementHistory=[];selectedStem=null;state={...state,...structuredClone(presets[defaultPreset]),seed:0};activePreset=defaultPreset;$('#arrangement').style.setProperty('--zoom',1);$('#zoom').setAttribute('aria-pressed','false');render();announce('Returned to the Pink keepsake arrangement.');};
+$('#shuffle').onclick=()=>{if(autoArrange()){render();announce('Flowers arranged with balanced focal points, natural spacing and layered greenery. Undo restores your previous design.');}else{announce('Your bouquet is already in its natural arrangement.');}};
 $('#undo-arrange').onclick=()=>{const previous=arrangementHistory.pop();if(!previous)return;restoreArrangement(previous);render();announce('Previous arrangement restored.');};
 $('#zoom').onclick=()=>{const zoom=$('#zoom').getAttribute('aria-pressed')!=='true';$('#zoom').setAttribute('aria-pressed',String(zoom));$('#arrangement').style.setProperty('--zoom',zoom?1.2:1);};
-// Pointer coordinates are mapped back into the unscaled bouquet canvas, including zoom.
-function canvasPoint(event){const rect=$('#arrangement').getBoundingClientRect();return {x:(event.clientX-rect.left)*440/rect.width,y:(event.clientY-rect.top)*590/rect.height};}
-$('#stems').addEventListener('pointerdown',event=>{
- const handle=event.target.closest('.stem-handle');if(!handle||event.button!==0||drag)return;
- suppressStageClick=false;
- const key=handle.dataset.stem,item=displayedLayout().find(item=>item.key===key);
- drag={key,handle,pointerId:event.pointerId,start:canvasPoint(event),head:{x:item.x,y:item.y},before:arrangementSnapshot(),moved:false};
- handle.setPointerCapture(event.pointerId);handle.focus({preventScroll:true});selectStem(key);event.preventDefault();
-});
-$('#stems').addEventListener('pointermove',event=>{
- if(!drag||event.pointerId!==drag.pointerId)return;
- const point=canvasPoint(event),dx=point.x-drag.start.x,dy=point.y-drag.start.y;
- if(!drag.moved&&Math.hypot(dx,dy)<3)return;
- if(!drag.moved){freezePositions();drag.moved=true;}
- state.positions[drag.key]=constrainHead(drag.head.x+dx,drag.head.y+dy);renderArrangement();
-});
-function endDrag(cancel=false){
- if(!drag)return;const current=drag;drag=null;suppressStageClick=current.moved;
- if(cancel){restoreArrangement(current.before);}
- else if(current.moved){rememberArrangement(current.before);activePreset='';announce('Flower placed. You can undo this move.');}
- if(current.handle.hasPointerCapture(current.pointerId))current.handle.releasePointerCapture(current.pointerId);
- render();
+// During a gesture, cache the composition and paint only the held stem once per frame.
+function canvasPoint(event,rect){return {x:(event.clientX-rect.left)*440/rect.width,y:(event.clientY-rect.top)*590/rect.height};}
+function dragHead(x,y){
+ const bound=constrainHead(x,y);
+ const resist=delta=>12*delta/(Math.abs(delta)+36);
+ return {x:bound.x+resist(x-bound.x),y:bound.y+resist(y-bound.y)};
 }
-$('#stems').addEventListener('pointerup',event=>{if(event.pointerId===drag?.pointerId)endDrag();});
-$('#stems').addEventListener('pointercancel',()=>endDrag(true));
-$('#stems').addEventListener('lostpointercapture',()=>endDrag(true));
+function paintDraggedStem(){
+ if(!drag||!drag.moved)return;drag.frame=null;
+ const point=dragHead(drag.target.x,drag.target.y),dx=point.x-drag.item.rootX,dy=drag.item.rootY-point.y;
+ const style=drag.element.style;
+ style.setProperty('--head-x',`${point.x}px`);style.setProperty('--head-y',`${point.y}px`);
+ style.setProperty('--stem-length',`${Math.hypot(dx,dy)}px`);style.setProperty('--angle',`${Math.atan2(dx,dy)*180/Math.PI}deg`);
+ const atEdge=point.x!==drag.target.x||point.y!==drag.target.y;
+ if(atEdge!==drag.atEdge){drag.atEdge=atEdge;$('#arrange-help').textContent=atEdge?'Near the edge · release to keep this flower in the bouquet':'Release to place · Esc to cancel';}
+}
+function moveDrag(event){
+ if(!drag||event.pointerId!==drag.pointerId)return;
+ const point=canvasPoint(event,drag.rect),dx=point.x-drag.start.x,dy=point.y-drag.start.y;
+ if(!drag.moved&&Math.hypot(event.clientX-drag.clientX,event.clientY-drag.clientY)<4)return;
+ if(!drag.moved){drag.moved=true;drag.element.classList.add('is-dragging');$('#stage').classList.add('is-arranging');$('#arrange-help').textContent='Release to place · Esc to cancel';}
+ drag.target={x:drag.head.x+dx,y:drag.head.y+dy};
+ if(drag.frame===null)drag.frame=requestAnimationFrame(paintDraggedStem);
+}
+$('#stems').addEventListener('pointerdown',event=>{
+ const handle=event.target.closest('.stem-handle');if(!handle||event.button!==0||drag||event.isPrimary===false)return;
+ suppressStageClick=false;
+ const key=handle.dataset.stem,layout=displayedLayout(),item=layout.find(item=>item.key===key),rect=$('#arrangement').getBoundingClientRect();
+ if(!item)return;
+ drag={key,handle,element:handle.closest('.stem'),item,layout,rect,pointerId:event.pointerId,start:canvasPoint(event,rect),clientX:event.clientX,clientY:event.clientY,head:{x:item.x,y:item.y},before:arrangementSnapshot(),moved:false,frame:null,target:{x:item.x,y:item.y},atEdge:false};
+ drag.element.classList.remove('is-settling');
+ handle.dataset.pointer='true';handle.setPointerCapture(event.pointerId);handle.focus({preventScroll:true});selectStem(key);event.preventDefault();
+});
+$('#stems').addEventListener('pointermove',moveDrag);
+function endDrag(cancel=false){
+ if(!drag)return;const current=drag;
+ if(current.frame!==null)cancelAnimationFrame(current.frame);
+ // Paint the last pointer sample even if pointerup arrives before the next frame.
+ if(current.moved&&!cancel)paintDraggedStem();
+ drag=null;suppressStageClick=current.moved;
+ current.element.classList.remove('is-dragging');current.element.classList.add('is-settling');
+ $('#stage').classList.remove('is-arranging');$('#arrange-help').textContent='Drag a flower head to place it · arrow keys to fine-tune';
+ if(!cancel&&current.moved){
+ const point=constrainHead(current.target.x,current.target.y);
+ if(Math.hypot(point.x-current.head.x,point.y-current.head.y)>.1){
+ rememberArrangement(current.before);
+ state.positions=Object.fromEntries(current.layout.map(item=>[item.key,{x:item.x,y:item.y}]));
+ state.artwork=Object.fromEntries(current.layout.map(item=>[item.key,{width:item.width,height:item.height}]));
+ state.positions[current.key]=point;activePreset='';
+ document.querySelectorAll('[data-preset]').forEach(button=>button.setAttribute('aria-pressed','false'));
+ announce('Flower placed. You can undo this move.');
+ }
+ }else if(cancel&&current.moved)announce('Move cancelled. Your flower is back in place.');
+ if(current.handle.hasPointerCapture(current.pointerId))current.handle.releasePointerCapture(current.pointerId);
+ renderArrangement();
+}
+$('#stems').addEventListener('pointerup',event=>{if(event.pointerId===drag?.pointerId){moveDrag(event);endDrag();}});
+$('#stems').addEventListener('pointercancel',event=>{if(event.pointerId===drag?.pointerId)endDrag(true);});
+$('#stems').addEventListener('lostpointercapture',event=>{if(event.pointerId===drag?.pointerId)endDrag(true);});
 window.addEventListener('blur',()=>endDrag(true));
+window.addEventListener('resize',()=>endDrag(true));
+window.addEventListener('scroll',()=>{if(drag)endDrag(true);},true);
 $('#stems').addEventListener('click',event=>{const handle=event.target.closest('.stem-handle');if(handle)selectStem(handle.dataset.stem);});
+$('#stems').addEventListener('focusout',event=>{const handle=event.target.closest('.stem-handle');if(handle)delete handle.dataset.pointer;});
 $('#stems').addEventListener('keydown',event=>{
- const handle=event.target.closest('.stem-handle');if(!handle)return;
+ const handle=event.target.closest('.stem-handle');if(!handle)return;delete handle.dataset.pointer;
  if(event.key==='Escape'){event.preventDefault();endDrag(true);selectedStem=null;renderArrangement();return;}
  const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[event.key];if(!delta||drag)return;
  event.preventDefault();rememberArrangement();freezePositions();const key=handle.dataset.stem,point=state.positions[key],step=arrangementRules.keyboardStep*(event.shiftKey?3:1);
@@ -261,6 +396,6 @@ function renderBag(){
 }
 $('#add-bag').onclick=()=>{if(!count())return;if(bag.length>=20){announce('Your bag holds 20 designs. Remove one to make room.');return;}const next=[...bag,structuredClone(state)];if(write(`${storageKey}-bag`,next)){bag=next;renderBag();$('#bag-dialog').showModal();announce('Your bouquet was added to your design bag.');}};
 $('#open-bag').onclick=()=>{renderBag();$('#bag-dialog').showModal();};$('#close-bag').onclick=()=>$('#bag-dialog').close();
-const saved=sanitize(read(storageKey));if(saved){state=saved;activePreset='';}
+// Saved designs are loaded explicitly with the heart button; refresh starts with the first recipe.
 const storedBag=read(`${storageKey}-bag`);if(Array.isArray(storedBag))bag=storedBag.slice(0,20).map(sanitize).filter(Boolean);
 renderCatalog();render();renderBag();

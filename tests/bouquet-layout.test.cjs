@@ -4,7 +4,7 @@ const vm=require('node:vm');
 const fs=require('node:fs');
 const source=fs.readFileSync('bouquet.js','utf8');
 const ctx=vm.createContext({structuredClone});
-vm.runInContext(source.slice(0,source.indexOf('function renderArrangement()'))+';this.layout=bouquetLayout;this.presets=presets;this.sanitize=sanitize;this.displayedLayout=displayedLayout;this.setState=value=>state=value;this.freezePositions=freezePositions;this.snapshot=arrangementSnapshot;this.edit=editSelected;this.select=key=>selectedStem=key;this.restore=restoreArrangement;this.undo=()=>restoreArrangement(arrangementHistory.pop());',ctx);
+vm.runInContext(source.slice(0,source.indexOf('function renderArrangement()'))+';this.autoArrange=autoArrange;this.layout=bouquetLayout;this.presets=presets;this.sanitize=sanitize;this.displayedLayout=displayedLayout;this.setState=value=>state=value;this.freezePositions=freezePositions;this.snapshot=arrangementSnapshot;this.edit=editSelected;this.select=key=>selectedStem=key;this.restore=restoreArrangement;this.undo=()=>restoreArrangement(arrangementHistory.pop());',ctx);
 test('layouts preserve all stems and stay within the crown across all seeds',()=>{
  const cases=[{}, {rose:1}, {rose:12}, {rose:12,tulip:12,daisy:12}, ...Object.values(ctx.presets).map(p=>p.counts)];
  for(const counts of cases)for(let seed=0;seed<100;seed++){
@@ -78,4 +78,62 @@ test('layer ordering survives save/load and can be undone',()=>{
  const saved=ctx.sanitize(JSON.parse(JSON.stringify(design)));assert.equal(saved.layerOrder.at(-1),'fern-0');ctx.setState(saved);
  ctx.edit('back');layout=ctx.displayedLayout();assert.ok(layout.find(s=>s.key==='fern-0').depth<layout.find(s=>s.key==='rose-0').depth);
  ctx.undo();assert.equal(saved.layerOrder.at(-1),'fern-0');
+});
+
+test('photo recipes retain every authored position, size, layer and finish after save/load',()=>{
+ for(const name of ['pink-keepsake','blue-vanilla','pastel-meadow','lemon-garden']){
+ const recipe=ctx.presets[name],saved=ctx.sanitize(JSON.parse(JSON.stringify(recipe)));
+ for(const field of ['counts','positions','artwork','layerOrder'])assert.deepEqual(JSON.parse(JSON.stringify(saved[field])),JSON.parse(JSON.stringify(recipe[field])),`${name}: ${field}`);
+ assert.equal(saved.wrap,recipe.wrap);assert.equal(saved.ribbon,recipe.ribbon);
+ ctx.setState(saved);assert.equal(ctx.displayedLayout().length,Object.values(recipe.counts).reduce((a,b)=>a+b,0));
+ }
+});
+test('hyphenated reference flower IDs support copy, delete and undo without changing neighbors',()=>{
+ const design=ctx.sanitize(JSON.parse(JSON.stringify(ctx.presets['pink-keepsake'])));ctx.setState(design);ctx.select('rose-pink-0');
+ const before=ctx.displayedLayout().find(s=>s.key==='rose-pink-0');ctx.edit('copy');
+ const copy=ctx.displayedLayout().find(s=>s.key==='rose-pink-2');assert.equal(copy.width,before.width);assert.equal(design.counts['rose-pink'],3);
+ ctx.edit('delete');assert.equal(design.counts['rose-pink'],2);ctx.undo();assert.equal(design.counts['rose-pink'],3);
+});
+
+
+test('auto arrange preserves materials, prices, artwork and finishes, and undo restores manual layers',()=>{
+ const design=ctx.sanitize(JSON.parse(JSON.stringify(ctx.presets['blue-vanilla'])));ctx.setState(design);
+ design.positions['rose-blue-0']={x:80,y:95};design.layerOrder.reverse();
+ const before=JSON.stringify(design),sizes=JSON.stringify(design.artwork),counts=JSON.stringify(design.counts);
+ assert.equal(ctx.autoArrange(),true);
+ assert.equal(JSON.stringify(design.counts),counts);assert.equal(JSON.stringify(design.artwork),sizes);
+ assert.equal(design.wrap,'gingham');assert.equal(design.ribbon,'organza');
+ const first=JSON.stringify(design.positions);assert.notEqual(first,JSON.stringify(JSON.parse(before).positions));
+ for(const p of Object.values(design.positions)){assert.ok(p.x>=80&&p.x<=360&&p.y>=95&&p.y<=295);}
+ assert.equal(new Set(design.layerOrder).size,10);
+ assert.equal(ctx.autoArrange(),false);assert.deepEqual(JSON.parse(JSON.stringify(design.positions)),JSON.parse(first));
+ ctx.undo();assert.equal(JSON.stringify(design),before);
+});
+test('auto arrange safely handles an empty bouquet and a full single-flower bouquet',()=>{
+ ctx.setState({counts:{},seed:0});assert.equal(ctx.autoArrange(),false);
+ const design=ctx.sanitize({counts:{'rose-pink':12,'tulip-blue':12,'spray-cream':12}});ctx.setState(design);
+ ctx.autoArrange();assert.equal(Object.keys(design.positions).length,36);assert.equal(design.layerOrder.length,36);
+});
+
+test('natural arrangement is independent of previous placement, layers and seed',()=>{
+ const initial=ctx.sanitize(JSON.parse(JSON.stringify(ctx.presets['pink-keepsake'])));ctx.setState(initial);ctx.autoArrange();
+ const expected=JSON.stringify(ctx.displayedLayout());
+ initial.positions['rose-pink-0']={x:80,y:95};initial.layerOrder.reverse();initial.seed=83;
+ ctx.autoArrange();assert.equal(JSON.stringify(ctx.displayedLayout()),expected);
+});
+
+test('auto arrange restores all four authored compositions exactly',()=>{
+ for(const name of ['pink-keepsake','blue-vanilla','pastel-meadow','lemon-garden']){
+ const recipe=ctx.presets[name],design=ctx.sanitize(JSON.parse(JSON.stringify(recipe)));ctx.setState(design);
+ design.positions={};design.layerOrder=[];design.seed=7;ctx.autoArrange();
+ assert.deepEqual(JSON.parse(JSON.stringify(design.positions)),JSON.parse(JSON.stringify(recipe.positions)));
+ assert.deepEqual(Array.from(design.layerOrder),Array.from(recipe.layerOrder));
+ assert.equal(design.seed,0);assert.equal(ctx.autoArrange(),false);
+ }
+});
+test('adding a flower preserves the matching recipe composition and places the extra stem',()=>{
+ const recipe=ctx.presets['pink-keepsake'],design=ctx.sanitize(JSON.parse(JSON.stringify(recipe)));design.counts['rose-pink']++;ctx.setState(design);ctx.autoArrange();
+ for(const [key,point] of Object.entries(recipe.positions))assert.deepEqual(JSON.parse(JSON.stringify(design.positions[key])),JSON.parse(JSON.stringify(point)));
+ assert.ok(design.positions['rose-pink-2']);assert.equal(design.layerOrder.length,11);
+ assert.equal(ctx.autoArrange(),false);
 });

@@ -96,3 +96,15 @@ limits; Delete removes only the selected instance. Both update the estimate and
 support Undo. Selecting a flower temporarily lifts it for editing; layer commands
 immediately show and save its permanent stacking order. Click empty preview space
 or press Escape to deselect. Saved designs include stacking order and artwork sizes.
+
+Bouquet dragging previews only the held stem on animation frames, keeping the
+composition and saved state unchanged until release. The edge offers up to 12 px
+of resistance, then settles to a valid position in 180 ms (instant with reduced
+motion). Pointer cancellation, window blur, resize, and scroll discard the preview.
+Run `node --test tests/bouquet-*.test.cjs` for layout and gesture regression checks.
+
+### Photo-inspired crochet collection
+
+The bouquet tray now includes 20 additional crochet materials, with four editable recipes under **From your references**: Pink keepsake, Blue & vanilla, Pastel meadow, and Lemon garden. Recipes preserve authored positions, sizes and layers through save/load. The Collection selector includes the original 12 stems under All stems. Four new wrap finishes and four ribbons approximate the supplied photographs.
+
+The transparent atlas is `assets/flowers/reference-crochet-v1.png`; generation prompts and provenance are in `assets/flowers/reference-crochet-prompts.md`. Built-in image generation was used. These are photo-inspired AI previews, not exact product reproductions; prices remain samples. Uneven atlas row bounds are mapped in `referenceRows`, and artwork retains its native proportions.

@@ -49,3 +49,41 @@ dialog{background:#fffdf7;color:var(--ink);border-color:#d6dbc9;box-shadow:0 20p
  .intro{font-size:9px;line-height:1.3}
  .inspirations button{font-size:10px}
 }
+
+/* Direct manipulation: fixed artwork, light selection, short edge settling. */
+.stem{left:0;top:0;transform:translate3d(var(--head-x),var(--head-y),0) translate(-50%,-20%) rotate(var(--angle));transition:transform .32s cubic-bezier(.2,.75,.25,1),width .32s ease,height .32s ease}
+.stem-handle{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:border-color .12s,background .12s}
+.stem-handle:hover{background:#ffffff0a;border-color:#73826940}
+.stem.is-selected{filter:drop-shadow(0 2px 4px #53614d40)}
+.stem.is-selected .stem-handle{border-color:transparent;background:transparent}
+.stem.is-dragging{transition:none;will-change:transform;filter:drop-shadow(0 5px 6px #53614d45)}
+.stem.is-dragging .stem-handle{border-color:transparent;background:transparent}
+.stem.is-settling:not(.is-dragging){transition:transform .18s cubic-bezier(.2,.75,.25,1)}
+.stage.is-arranging,.stage.is-arranging *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+.stage.is-arranging .stem-tools{opacity:.65;pointer-events:none}
+.stage.is-arranging .stage-tools{pointer-events:none}
+@media(prefers-reduced-motion:reduce){.stem,.stem.is-settling:not(.is-dragging),.stem-handle{transition:none}}
+
+.stem-handle[data-pointer=true]{outline:none}
+
+/* Photo-inspired recipes and tactile finishing materials. */
+.reference-inspirations{padding:0 0 24px}.reference-inspirations>div:first-child{display:flex;align-items:baseline;gap:16px;margin-bottom:10px}.reference-inspirations p{font-size:11px;color:var(--muted)}
+.reference-presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.reference-presets button{text-align:left;border:1px solid var(--line);border-radius:5px;padding:13px;background:#fffdf7}.reference-presets button:hover,.reference-presets [aria-pressed=true]{background:#e9ede2;border-color:#87977c}.reference-presets strong{font-size:12px;font-weight:500;display:block;margin:8px 0 5px}.reference-presets small{font-size:10px;color:var(--muted);line-height:1.5;display:block}.recipe-palette{display:block;width:55px;height:12px;border-radius:20px;background:linear-gradient(90deg,#dca2b1 33%,#f5e5d7 33% 66%,#a4ae80 66%)}.blue-recipe{background:linear-gradient(90deg,#adc5dc 33%,#f1dfa1 33% 66%,#f4eddb 66%)}.pastel-recipe{background:linear-gradient(90deg,#e4bcc3 33%,#b9d1dc 33% 66%,#e8dda9 66%)}.lemon-recipe{background:linear-gradient(90deg,#e8cb6b 33%,#f3e4ad 33% 66%,#f5efdf 66%)}
+.collection-filter{display:grid;gap:6px;font-size:10px;color:var(--muted);margin:0 0 12px}.collection-filter select{width:100%;min-width:0;border:1px solid var(--line);border-radius:4px;background:#faf9f4;color:var(--ink);padding:9px 5px;font:10px 'DM Sans',sans-serif}
+.arrangement[data-wrap=mesh] .paper-back,.arrangement[data-wrap=mesh] .paper-side,.wrap-sample[data-finish=mesh]{background-color:#c8a47a;background-image:repeating-linear-gradient(0deg,#eee2c7aa 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,#775e3e55 0 1px,transparent 1px 3px)}
+.arrangement[data-wrap=gingham] .paper-back,.arrangement[data-wrap=gingham] .paper-side,.wrap-sample[data-finish=gingham]{background-color:#fffdf3;background-image:repeating-linear-gradient(0deg,#c8c7b930 0 6px,transparent 6px 12px),repeating-linear-gradient(90deg,#c8c7b930 0 6px,transparent 6px 12px)}
+.arrangement[data-wrap=butter-paper] .paper-back,.arrangement[data-wrap=butter-paper] .paper-side,.wrap-sample[data-finish=butter-paper]{background:repeating-linear-gradient(117deg,#ffffff22 0 1px,transparent 1px 17px),linear-gradient(105deg,#d6ca96,#f5edca 38%,#ddd1a4 65%,#f7efcd)}
+.arrangement[data-wrap=lace-paper] .paper-side,.wrap-sample[data-finish=lace-paper]{background-color:#f8f3e5;background-image:radial-gradient(ellipse,#a99f7d55 1px,transparent 2px);background-size:8px 6px;border:10px dotted #fffdf5}
+.arrangement[data-ribbon=blush-thread] .ribbon i,.arrangement[data-ribbon=sage-thread] .ribbon i{height:35px;top:-10px;background:transparent;border:5px solid var(--ribbon)}
+.arrangement[data-ribbon=blush-thread] .ribbon span,.arrangement[data-ribbon=sage-thread] .ribbon span{width:13px;height:145px}.arrangement[data-ribbon=blush-thread] .ribbon b,.arrangement[data-ribbon=sage-thread] .ribbon b{inset:7px 6px}
+.arrangement[data-ribbon=organza] .ribbon{opacity:.65}.arrangement[data-ribbon=organza] .ribbon i{border:2px solid #fffef6;background:#fffef644}
+.arrangement[data-ribbon=lace] .ribbon i,.arrangement[data-ribbon=lace] .ribbon span{background:radial-gradient(ellipse,#a99f7d66 1px,transparent 2px) 0 0/5px 5px,#f8f3e5;border:2px dotted white}
+@media(max-width:800px){.reference-presets{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.reference-presets button{padding:10px}.reference-presets strong{font-size:11px}.reference-presets small{font-size:9px}.reference-inspirations>div:first-child{display:block}.reference-inspirations p{font-size:10px}.collection-filter select{font-size:16px}}
+/* Preserve the new cutouts' native proportions instead of stretching yarn petals. */
+.stem .reference-sprite{position:absolute;height:calc(var(--width) * var(--tile-ratio));top:calc(var(--height) * .2 - var(--width) * var(--tile-ratio) * var(--head-anchor))}
+.flower-image .sprite[style*="--tile-ratio"]{height:auto;aspect-ratio:1 / var(--tile-ratio);top:0}
+
+.auto-arrange-bar{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto 22px;padding:15px 10px;border-top:1px solid #d4dcc8;border-bottom:1px solid #d4dcc8}
+.auto-arrange{display:flex;align-items:center;justify-content:center;gap:8px;flex-shrink:0;background:#738269;color:#fffdf7;border:1px solid #738269;border-radius:5px;padding:13px 18px;min-height:46px;font-size:12px;font-weight:500;box-shadow:0 3px 8px #53614d12}
+.auto-arrange:hover{background:#64775c}.auto-arrange:active{transform:translateY(1px)}.auto-arrange>span{font-size:21px;line-height:1}.auto-arrange-bar p{font-size:10px;line-height:1.7;color:#65725b}.auto-arrange-bar p span{font-size:9px;color:#818b76}
+@media(max-width:1150px){.auto-arrange-bar{flex-direction:column;gap:8px;text-align:center}.auto-arrange{width:100%;max-width:280px}}
