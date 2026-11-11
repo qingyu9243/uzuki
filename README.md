@@ -108,3 +108,28 @@ Run `node --test tests/bouquet-*.test.cjs` for layout and gesture regression che
 The bouquet tray now includes 20 additional crochet materials, with four editable recipes under **From your references**: Pink keepsake, Blue & vanilla, Pastel meadow, and Lemon garden. Recipes preserve authored positions, sizes and layers through save/load. The Collection selector includes the original 12 stems under All stems. Four new wrap finishes and four ribbons approximate the supplied photographs.
 
 The transparent atlas is `assets/flowers/reference-crochet-v1.png`; generation prompts and provenance are in `assets/flowers/reference-crochet-prompts.md`. Built-in image generation was used. These are photo-inspired AI previews, not exact product reproductions; prices remain samples. Uneven atlas row bounds are mapped in `referenceRows`, and artwork retains its native proportions.
+
+## Crystal library
+
+Open `crystals.html` for the Chinese-language six-stone guide, with English names,
+color filters, native expandable material/care notes, and links to the bracelet
+studio. Home navigation and the bracelet header link to the library. User-provided specimen images
+are visual references, not product photography; supplier origin and treatment are
+not asserted. Mineral references link to GIA. All entries remain readable without JS.
+
+### Bilingual library
+
+`crystals.html` is Chinese; `crystals-en.html` is English. Both are complete static
+pages readable without JavaScript. The language switch preserves the color filter
+in `?color=white` (or pink/purple/yellow/blue), as well as the section anchor.
+The English main site and bracelet studio link to the English library by default.
+
+Edit the shared layout and Chinese content in `data/crystals.template.html`, and
+English translations in `data/crystals-en.json`, then run:
+
+```sh
+python3 scripts/build-crystals.py
+```
+
+Commit both generated HTML pages with source changes. Both languages share
+`crystals.css` and `crystals.js`; no server-side language routing is required.
