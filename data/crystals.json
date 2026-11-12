@@ -1,0 +1,1515 @@
+[
+  {
+    "id": "clear",
+    "category": "quartz",
+    "colors": [
+      "white"
+    ],
+    "name": {
+      "zh": "白水晶",
+      "en": "Clear quartz"
+    },
+    "aliases": [],
+    "family": {
+      "zh": "石英",
+      "en": "Quartz"
+    },
+    "poetic": {
+      "zh": "清透，是最简单的留白。",
+      "en": "A little room for light."
+    },
+    "description": {
+      "zh": "无色透明的石英，也可能带有云雾状包裹体与天然裂隙。",
+      "en": "Colorless quartz with a transparent appearance, sometimes holding cloudy inclusions or natural fractures."
+    },
+    "mood": {
+      "zh": "清晰 / 留白",
+      "en": "Clarity / Space"
+    },
+    "hardness": {
+      "zh": "7",
+      "en": "7"
+    },
+    "appearance": {
+      "zh": "透明 · 玻璃光泽",
+      "en": "Transparent · Glassy luster"
+    },
+    "pairing": {
+      "zh": "和粉水晶搭配，像晨光落在花瓣上。",
+      "en": "Pair with rose quartz, like morning light falling on petals."
+    },
+    "care": {
+      "zh": "日常用柔软湿布擦拭，避免碰撞和骤冷骤热。",
+      "en": "Wipe with a soft, damp cloth. Avoid knocks and sudden changes in temperature."
+    },
+    "note": {
+      "zh": "天然纹理并不是鉴定真假的充分依据；透明度也不代表唯一的品质标准。",
+      "en": "Natural-looking textures alone cannot authenticate a stone, and clarity is only one aspect of quality."
+    },
+    "image": "assets/crystals/clear-quartz-raw.png",
+    "tint": "#d7dbd5",
+    "sources": [
+      {
+        "label": "USGS · Quartz",
+        "url": "https://pubs.usgs.gov/gip/gemstones/mineral.html"
+      }
+    ]
+  },
+  {
+    "id": "rose",
+    "category": "quartz",
+    "colors": [
+      "pink"
+    ],
+    "name": {
+      "zh": "粉水晶",
+      "en": "Rose quartz"
+    },
+    "aliases": [],
+    "family": {
+      "zh": "石英",
+      "en": "Quartz"
+    },
+    "poetic": {
+      "zh": "把温柔，留一点给自己。",
+      "en": "Save a little softness for yourself."
+    },
+    "description": {
+      "zh": "从浅粉到玫瑰粉，常带柔和的朦胧感，而非完全通透。",
+      "en": "Pale pink to rosy hues, often with a soft, hazy appearance rather than complete transparency."
+    },
+    "mood": {
+      "zh": "温柔 / 关爱",
+      "en": "Kindness / Care"
+    },
+    "hardness": {
+      "zh": "7",
+      "en": "7"
+    },
+    "appearance": {
+      "zh": "浅粉至玫瑰粉 · 柔雾感",
+      "en": "Pale to rosy pink · Soft translucence"
+    },
+    "pairing": {
+      "zh": "搭配白水晶，轻盈而柔和；与紫水晶一起更有层次。",
+      "en": "Keep it light with clear quartz, or add amethyst for a gentle shift in color."
+    },
+    "care": {
+      "zh": "避免长时间强光照射，以温和方式清洁并分开收纳。",
+      "en": "Avoid prolonged strong light. Clean gently and store separately."
+    },
+    "note": {
+      "zh": "粉水晶又称蔷薇石英。颜色深浅和内部云雾会因材料而异。",
+      "en": "The depth of pink and the cloudiness within vary from stone to stone."
+    },
+    "image": "assets/crystals/rose-quartz-raw.png",
+    "tint": "#dca4b4",
+    "sources": [
+      {
+        "label": "GIA",
+        "url": "https://www.gia.edu/rose-quartz"
+      }
+    ]
+  },
+  {
+    "id": "amethyst",
+    "category": "quartz",
+    "colors": [
+      "purple"
+    ],
+    "name": {
+      "zh": "紫水晶",
+      "en": "Amethyst"
+    },
+    "aliases": [],
+    "family": {
+      "zh": "石英",
+      "en": "Quartz"
+    },
+    "poetic": {
+      "zh": "一小片，安静的暮色。",
+      "en": "A small piece of quiet dusk."
+    },
+    "description": {
+      "zh": "从淡薰衣草紫到浓郁紫色，同一颗晶体中也可能出现深浅色带。",
+      "en": "From pale lavender to rich purple, sometimes with bands of lighter and darker color in a single crystal."
+    },
+    "mood": {
+      "zh": "静心 / 从容",
+      "en": "Stillness / Ease"
+    },
+    "hardness": {
+      "zh": "7",
+      "en": "7"
+    },
+    "appearance": {
+      "zh": "淡紫至深紫 · 可见色带",
+      "en": "Pale to deep purple · Possible color banding"
+    },
+    "pairing": {
+      "zh": "搭配白水晶突出紫色，也可以和粉水晶组成柔和渐变。",
+      "en": "Let clear quartz frame the purple, or blend with rose quartz for a soft gradient."
+    },
+    "care": {
+      "zh": "避免长期暴晒与高温，日常轻柔擦拭。",
+      "en": "Avoid prolonged direct sunlight and high heat. Wipe gently for everyday care."
+    },
+    "note": {
+      "zh": "色带是可能出现的生长特征。紫色深浅本身不能判断是否经过处理。",
+      "en": "Color banding can form as a crystal grows. The shade of purple alone does not tell you whether a stone has been treated."
+    },
+    "image": "assets/crystals/amethyst-raw.png",
+    "tint": "#9d87b9",
+    "sources": [
+      {
+        "label": "GIA",
+        "url": "https://www.gia.edu/amethyst"
+      }
+    ]
+  },
+  {
+    "id": "citrine",
+    "category": "quartz",
+    "colors": [
+      "yellow"
+    ],
+    "name": {
+      "zh": "黄水晶",
+      "en": "Citrine"
+    },
+    "aliases": [],
+    "family": {
+      "zh": "石英",
+      "en": "Quartz"
+    },
+    "poetic": {
+      "zh": "把一缕暖阳，戴在手边。",
+      "en": "A little sunlight at your wrist."
+    },
+    "description": {
+      "zh": "黄色到橙黄色的石英，色调像柠檬、蜂蜜或温暖的夕照。",
+      "en": "Yellow to orange-yellow quartz, with shades that recall lemon, honey and the warmth of evening light."
+    },
+    "mood": {
+      "zh": "明朗 / 丰盛",
+      "en": "Brightness / Abundance"
+    },
+    "hardness": {
+      "zh": "7",
+      "en": "7"
+    },
+    "appearance": {
+      "zh": "浅黄至橙黄 · 玻璃光泽",
+      "en": "Pale to orange-yellow · Glassy luster"
+    },
+    "pairing": {
+      "zh": "用白水晶调出轻盈感，或与紫水晶形成温暖的对比。",
+      "en": "Add clear quartz for a lighter palette, or amethyst for a warm contrast."
+    },
+    "care": {
+      "zh": "避开高温和温度骤变，用柔软湿布清洁。",
+      "en": "Avoid high heat and sudden temperature changes. Clean with a soft, damp cloth."
+    },
+    "note": {
+      "zh": "天然黄色石英较少见，市场上许多黄水晶由紫水晶加热而成；具体处理情况应以商品披露为准。",
+      "en": "Natural yellow quartz is relatively rare. Much of the citrine on the market is heat-treated amethyst; check the product disclosure for treatment details."
+    },
+    "image": "assets/crystals/citrine-raw.png",
+    "tint": "#dcbb6b",
+    "sources": [
+      {
+        "label": "GIA",
+        "url": "https://www.gia.edu/citrine"
+      }
+    ]
+  },
+  {
+    "id": "aqua",
+    "category": "gem",
+    "colors": [
+      "blue"
+    ],
+    "name": {
+      "zh": "海蓝宝",
+      "en": "Aquamarine"
+    },
+    "aliases": [],
+    "family": {
+      "zh": "绿柱石",
+      "en": "Beryl"
+    },
+    "poetic": {
+      "zh": "像海风，轻轻经过。",
+      "en": "As gentle as a passing sea breeze."
+    },
+    "description": {
+      "zh": "蓝色至绿蓝色的绿柱石，既有清透的品种，也有带包裹体的柔雾质感。",
+      "en": "Blue to greenish-blue beryl, ranging from transparent stones to softer, hazier material with inclusions."
+    },
+    "mood": {
+      "zh": "自在 / 表达",
+      "en": "Freedom / Expression"
+    },
+    "hardness": {
+      "zh": "7.5–8",
+      "en": "7.5–8"
+    },
+    "appearance": {
+      "zh": "浅蓝至绿蓝 · 清凉色调",
+      "en": "Pale blue to greenish blue · Cool tones"
+    },
+    "pairing": {
+      "zh": "与白水晶搭出清爽色调，搭配月光石则更柔和。",
+      "en": "Pair with clear quartz for a fresh palette, or moonstone for a softer finish."
+    },
+    "care": {
+      "zh": "避免磕碰；以温和清洁为主，处理情况不明时不要用超声波清洗。",
+      "en": "Protect from knocks and clean gently. Avoid ultrasonic cleaning when treatment details are unknown."
+    },
+    "note": {
+      "zh": "海蓝宝并不是蓝色的石英。加热改善色调在市场上较常见。",
+      "en": "Aquamarine belongs to the beryl family, rather than quartz. Heat treatment to adjust its color is common."
+    },
+    "image": "assets/crystals/aquamarine-raw.png",
+    "tint": "#8ab7c5",
+    "sources": [
+      {
+        "label": "GIA",
+        "url": "https://www.gia.edu/aquamarine"
+      }
+    ]
+  },
+  {
+    "id": "moon",
+    "category": "gem",
+    "colors": [
+      "white"
+    ],
+    "name": {
+      "zh": "月光石",
+      "en": "Moonstone"
+    },
+    "aliases": [],
+    "family": {
+      "zh": "长石",
+      "en": "Feldspar"
+    },
+    "poetic": {
+      "zh": "把月色，收进日常。",
+      "en": "A little moonlight for the everyday."
+    },
+    "description": {
+      "zh": "长石家族的宝石，转动时可见柔和、游移的晕彩，如月光浮在表面。",
+      "en": "A feldspar gemstone with a soft sheen that shifts as you turn it, like moonlight floating just beneath the surface."
+    },
+    "mood": {
+      "zh": "新生 / 温柔",
+      "en": "Beginnings / Softness"
+    },
+    "hardness": {
+      "zh": "6–6.5",
+      "en": "6–6.5"
+    },
+    "appearance": {
+      "zh": "乳白等底色 · 月光效应",
+      "en": "Often milky white · A floating sheen"
+    },
+    "pairing": {
+      "zh": "搭配海蓝宝，像月光映在海面；与粉水晶一起更温柔。",
+      "en": "Pair with aquamarine for moonlight-on-water colors, or rose quartz for a softer mood."
+    },
+    "care": {
+      "zh": "较怕磕碰，单独收纳；避免超声波、蒸汽清洗和温度骤变。",
+      "en": "Handle gently and store separately. Avoid ultrasonic and steam cleaners, knocks and sudden temperature changes."
+    },
+    "note": {
+      "zh": "晕彩会随光线和角度变化，不一定每个角度都明显。商业名称“彩虹月光石”通常指一种拉长石。",
+      "en": "The sheen depends on the light and viewing angle. The trade name “rainbow moonstone” usually refers to a variety of labradorite."
+    },
+    "image": "assets/crystals/moonstone-raw.png",
+    "tint": "#a9b6d0",
+    "sources": [
+      {
+        "label": "GIA",
+        "url": "https://www.gia.edu/moonstone"
+      }
+    ]
+  },
+  {
+    "id": "phantom",
+    "category": "quartz",
+    "colors": [
+      "green",
+      "white",
+      "red"
+    ],
+    "name": {
+      "zh": "幽灵水晶",
+      "en": "Phantom quartz"
+    },
+    "aliases": [
+      "绿幽灵",
+      "green phantom",
+      "chlorite quartz"
+    ],
+    "family": {
+      "zh": "含包裹体石英",
+      "en": "Included quartz"
+    },
+    "hardness": {
+      "zh": "7",
+      "en": "7"
+    },
+    "tint": "#95a58c",
+    "description": {
+      "zh": "晶体内部的层层轮廓，记录了石英不同阶段的生长。绿幽灵是其中常见的商业分类。",
+      "en": "Layered outlines inside quartz trace earlier stages of crystal growth. Green phantom quartz is included here."
+    },
+    "appearance": {
+      "zh": "透明底色中可见绿色、红褐色或浅色的山形、层状轮廓。",
+      "en": "Transparent quartz with green, reddish-brown or pale growth outlines."
+    },
+    "care": {
+      "zh": "轻柔擦拭，避免撞击；含明显裂隙的材料尤其需要小心。",
+      "en": "Wipe gently and avoid impacts, particularly around visible fractures."
+    },
+    "note": {
+      "zh": "绿幽灵并非独立矿物种。绿色包裹体可涉及绿泥石等矿物，具体成分需检测；不凭“聚宝盆”等形态名判断品质。",
+      "en": "Green phantom is not a mineral species. Inclusions may include chlorite; their identity requires testing. Pattern names do not establish quality."
+    },
+    "sources": [
+      {
+        "label": "GIA · Phantom quartz",
+        "url": "https://www.gia.edu/gems-gemology/winter-2020-gemnews-phantom-quartz-imitation"
+      }
+    ],
+    "image": "assets/crystals/phantom-quartz-raw.png"
+  },
+  {
+    "id": "rutilated",
+    "category": "quartz",
+    "colors": [
+      "yellow",
+      "black",
+      "red"
+    ],
+    "name": {
+      "zh": "发晶",
+      "en": "Hair-included quartz"
+    },
+    "aliases": [
+      "金发晶",
+      "黑发晶",
+      "钛晶",
+      "rutilated quartz"
+    ],
+    "family": {
+      "zh": "含包裹体石英",
+      "en": "Included quartz"
+    },
+    "hardness": {
+      "zh": "7",
+      "en": "7"
+    },
+    "tint": "#bca068",
+    "description": {
+      "zh": "石英里纤细的针状包裹体，像被光留住的发丝。",
+      "en": "Fine needles held within quartz create a delicate, hair-like pattern."
+    },
+    "appearance": {
+      "zh": "常见金色、黑色或红褐色针状包裹体。",
+      "en": "Gold, black or reddish-brown needles within quartz."
+    },
+    "care": {
+      "zh": "避免碰撞及温度骤变，用柔软湿布擦拭。",
+      "en": "Avoid knocks and sudden temperature changes; use a soft, damp cloth."
+    },
+    "note": {
+      "zh": "“发晶”是外观描述。含金红石的才适合称 rutilated quartz；其他针状包裹体不能仅凭颜色认定成分。",
+      "en": "“Hair crystal” describes an appearance. Rutilated quartz specifically contains rutile; needle color alone cannot identify other inclusions."
+    },
+    "sources": [
+      {
+        "label": "GIA · Rutile in quartz",
+        "url": "https://www.gia.edu/gems-gemology/winter-2018-microworld-prismatic-rutile-in-quartz"
+      }
+    ],
+    "image": "assets/crystals/rutilated-quartz-raw.png"
+  },
+  {
+    "id": "super-seven",
+    "category": "quartz",
+    "colors": [
+      "purple",
+      "red",
+      "white"
+    ],
+    "name": {
+      "zh": "超七",
+      "en": "Super Seven"
+    },
+    "aliases": [
+      "超级七",
+      "super 7",
+      "superseven"
+    ],
+    "family": {
+      "zh": "商业名称",
+      "en": "Trade name"
+    },
+    "hardness": {
+      "zh": "以材质鉴定为准",
+      "en": "Confirm material"
+    },
+    "tint": "#a58b9c",
+    "description": {
+      "zh": "常用于带多种颜色或包裹体的石英类材料，欣赏的是内部细节与层次。",
+      "en": "A trade name used for quartz materials with varied colors or inclusions, valued for their inner detail."
+    },
+    "appearance": {
+      "zh": "可见紫色、透明区域与红褐色等包裹体，具体外观因商品而异。",
+      "en": "May show purple or clear areas with reddish-brown inclusions; individual pieces vary."
+    },
+    "care": {
+      "zh": "在成分与处理情况明确前，采用软布擦拭，避免热、撞击与超声波。",
+      "en": "Until material and treatments are confirmed, use a soft cloth and avoid heat, impacts and ultrasonic cleaning."
+    },
+    "note": {
+      "zh": "名称中的“七”不是每颗珠子含七种矿物的证明。购买时确认主体矿物、处理情况与检测依据，不把商业名称当成鉴定结论。",
+      "en": "The number seven does not prove that every bead contains seven minerals. Ask for the host material, treatments and supporting identification."
+    },
+    "sources": [
+      {
+        "label": "CIBJO · Material names",
+        "url": "https://cibjo.org/wp-content/uploads/2024/11/CIBJO-Gemmological-Laboratories-Blue-Book-2024-02-11.pdf"
+      },
+      {
+        "label": "Mindat · Super Seven discussion",
+        "url": "https://www.mindat.org/mesg-607110.html"
+      }
+    ],
+    "image": "assets/crystals/super-seven-raw.png"
+  },
+  {
+    "id": "auralite",
+    "category": "quartz",
+    "colors": [
+      "purple",
+      "red"
+    ],
+    "name": {
+      "zh": "激光23",
+      "en": "Auralite-23"
+    },
+    "aliases": [
+      "极光23",
+      "auralite 23",
+      "auralite23"
+    ],
+    "family": {
+      "zh": "商业名称",
+      "en": "Trade name"
+    },
+    "hardness": {
+      "zh": "以材质鉴定为准",
+      "en": "Confirm material"
+    },
+    "tint": "#9e7a91",
+    "description": {
+      "zh": "通常以带包裹体的紫水晶类材料销售，名称也常写作 Auralite-23。",
+      "en": "Usually marketed as included amethyst material under the name Auralite-23."
+    },
+    "appearance": {
+      "zh": "紫色石英中可伴有红褐色、深色或浅色区域。",
+      "en": "Purple quartz may contain reddish-brown, dark or pale areas."
+    },
+    "care": {
+      "zh": "避免强光暴晒、高温和磕碰，日常轻柔擦拭。",
+      "en": "Avoid prolonged strong light, heat and knocks; wipe gently."
+    },
+    "note": {
+      "zh": "“23”不意味着每件材料均已检出23种矿物。产地与包裹体种类需具体证据，不由名称或图片确认。",
+      "en": "The number 23 does not establish 23 identified minerals in each piece. Origin and inclusion claims need evidence specific to the material."
+    },
+    "sources": [
+      {
+        "label": "Mindat · Auralite specimen",
+        "url": "https://www.mindat.org/Y10-FDK"
+      }
+    ],
+    "image": "assets/crystals/auralite-23-raw.png"
+  },
+  {
+    "id": "tigers-eye",
+    "category": "quartz",
+    "colors": [
+      "yellow",
+      "brown",
+      "blue"
+    ],
+    "name": {
+      "zh": "虎眼石",
+      "en": "Tiger’s eye"
+    },
+    "aliases": [
+      "虎睛石",
+      "tiger eye",
+      "tigers eye"
+    ],
+    "family": {
+      "zh": "石英集合体",
+      "en": "Quartz aggregate"
+    },
+    "hardness": {
+      "zh": "6.5–7",
+      "en": "6.5–7"
+    },
+    "tint": "#bb9254",
+    "description": {
+      "zh": "转动时，一道丝绢般的亮带随光线移动，是虎眼石迷人的地方。",
+      "en": "A silky band of light moves across the surface as the stone turns."
+    },
+    "appearance": {
+      "zh": "常见金黄与棕色条带；弧面打磨更容易显出猫眼效应。",
+      "en": "Often golden and brown, with chatoyancy best displayed by a curved polish."
+    },
+    "care": {
+      "zh": "避免刮碰和强清洁剂，软布擦拭后单独收纳。",
+      "en": "Avoid scratches and harsh cleaners; wipe with a soft cloth and store separately."
+    },
+    "note": {
+      "zh": "红色、蓝色等商品需分别确认材质及处理情况。光带效果与切磨方向有关。",
+      "en": "Ask about material and treatments for red or blue products. The visible light band depends on cutting orientation."
+    },
+    "sources": [
+      {
+        "label": "USGS · Quartz varieties",
+        "url": "https://pubs.usgs.gov/gip/gemstones/mineral.html"
+      }
+    ],
+    "image": "assets/crystals/tigers-eye-raw.png"
+  },
+  {
+    "id": "kunzite",
+    "category": "gem",
+    "colors": [
+      "pink",
+      "purple"
+    ],
+    "name": {
+      "zh": "紫锂辉",
+      "en": "Kunzite"
+    },
+    "aliases": [],
+    "family": {
+      "zh": "锂辉石",
+      "en": "Spodumene"
+    },
+    "hardness": {
+      "zh": "6.5–7",
+      "en": "6.5–7"
+    },
+    "tint": "#caa8c2",
+    "description": {
+      "zh": "粉色到淡紫色的锂辉石，色彩轻盈，透着一点清冷。",
+      "en": "Pink to lilac spodumene with a light, delicate palette."
+    },
+    "appearance": {
+      "zh": "颜色会随观察方向变化，常见粉紫色与玻璃光泽。",
+      "en": "Often pinkish purple and glassy, with color varying by viewing direction."
+    },
+    "care": {
+      "zh": "有明显解理，需防磕碰；避免暴晒、高温及超声波清洁。",
+      "en": "Protect its cleavage directions from impacts. Avoid prolonged sunlight, heat and ultrasonic cleaning."
+    },
+    "note": {
+      "zh": "硬度不等于耐摔。紫锂辉的颜色可能受光照影响，储存时避开强光。",
+      "en": "Hardness does not mean impact resistance. Light can affect its color, so store away from strong light."
+    },
+    "sources": [
+      {
+        "label": "GIA · Kunzite care",
+        "url": "https://www.gia.edu/kunzite-care-cleaning"
+      }
+    ],
+    "image": "assets/crystals/kunzite-raw.png"
+  },
+  {
+    "id": "fluorite",
+    "category": "gem",
+    "colors": [
+      "purple",
+      "green",
+      "blue",
+      "yellow"
+    ],
+    "name": {
+      "zh": "萤石",
+      "en": "Fluorite"
+    },
+    "aliases": [],
+    "family": {
+      "zh": "萤石",
+      "en": "Fluorite"
+    },
+    "hardness": {
+      "zh": "4",
+      "en": "4"
+    },
+    "tint": "#99b5b2",
+    "description": {
+      "zh": "紫、绿、蓝等色彩与色带，让萤石像一小片透明的彩虹。",
+      "en": "Purple, green, blue and other colors can form luminous bands within fluorite."
+    },
+    "appearance": {
+      "zh": "透明至半透明，可能出现分明色带；不是所有萤石都呈明显荧光。",
+      "en": "Transparent to translucent, sometimes distinctly banded; fluorescence is not equally visible in every specimen."
+    },
+    "care": {
+      "zh": "硬度较低且易沿解理破裂，单独收纳，避免磕碰及热冲击。",
+      "en": "Relatively soft and cleavable: store separately and protect from knocks and thermal shock."
+    },
+    "note": {
+      "zh": "更需要温柔佩戴；不要用刮玻璃等方法检验成品。",
+      "en": "Wear with care. Do not scratch-test finished jewelry against glass."
+    },
+    "sources": [
+      {
+        "label": "Australian Museum · Fluorite",
+        "url": "https://australian.museum/learn/minerals/gemstones/fluorite/"
+      }
+    ],
+    "image": "assets/crystals/fluorite-raw.png"
+  },
+  {
+    "id": "obsidian",
+    "category": "ornamental",
+    "colors": [
+      "black",
+      "brown"
+    ],
+    "name": {
+      "zh": "黑曜石",
+      "en": "Obsidian"
+    },
+    "aliases": [],
+    "family": {
+      "zh": "天然玻璃",
+      "en": "Natural glass"
+    },
+    "hardness": {
+      "zh": "5–5.5",
+      "en": "5–5.5"
+    },
+    "tint": "#77777c",
+    "description": {
+      "zh": "火山熔体快速冷却形成的天然玻璃，常见深黑色与明亮光泽。",
+      "en": "Natural volcanic glass formed by rapidly cooled lava, often dark with a bright polish."
+    },
+    "appearance": {
+      "zh": "有黑色、褐色及带光泽效应的品种。",
+      "en": "Black, brown and sheen-bearing varieties occur."
+    },
+    "care": {
+      "zh": "避免摔落和边缘崩口；破损后不要继续佩戴有锐边的饰品。",
+      "en": "Avoid drops and chipped edges; stop wearing a damaged piece with sharp edges."
+    },
+    "note": {
+      "zh": "黑曜石不是石英晶体。“冰种”“金曜”等商品名需结合实际材质和光效理解。",
+      "en": "Obsidian is not crystalline quartz. Trade descriptions of translucency or sheen should be checked against the actual piece."
+    },
+    "sources": [
+      {
+        "label": "USGS · Obsidian",
+        "url": "https://apps.usgs.gov/thesaurus/term-simple.php?code=3.1.1&thcode=4"
+      }
+    ],
+    "image": "assets/crystals/obsidian-raw.png"
+  },
+  {
+    "id": "strawberry",
+    "category": "quartz",
+    "colors": [
+      "pink",
+      "red"
+    ],
+    "name": {
+      "zh": "草莓晶",
+      "en": "Strawberry quartz"
+    },
+    "aliases": [],
+    "family": {
+      "zh": "商业名称",
+      "en": "Trade name"
+    },
+    "hardness": {
+      "zh": "以材质鉴定为准",
+      "en": "Confirm material"
+    },
+    "tint": "#c9828d",
+    "description": {
+      "zh": "粉红至红色的点状、片状包裹体，让浅色石英有了草莓般的观感。",
+      "en": "Pink or red flecks can give pale quartz a strawberry-like appearance."
+    },
+    "appearance": {
+      "zh": "常见浅色底与红色细点；市场上同名材料的结构可能不同。",
+      "en": "Often pale with reddish flecks; materials sold under the name can differ in structure."
+    },
+    "care": {
+      "zh": "软布擦拭，避免撞击；有染色或填充时按具体处理方式养护。",
+      "en": "Wipe softly and avoid impacts; care must account for any dye or filling."
+    },
+    "note": {
+      "zh": "商业名称并不保证统一成分。已检测的草莓石英可含赤铁矿，但不能把所有同名珠子都判为同一种材料。",
+      "en": "Tested strawberry quartz can contain hematite, but the trade name does not establish identical composition for every bead."
+    },
+    "sources": [
+      {
+        "label": "GIA · Strawberry quartz analysis",
+        "url": "https://www.gia.edu/doc/1495239306991/GG-Lab-Notes.pdf"
+      }
+    ],
+    "image": "assets/crystals/strawberry-quartz-raw-v2.png"
+  },
+  {
+    "id": "rabbit-hair",
+    "category": "quartz",
+    "colors": [
+      "red",
+      "yellow",
+      "white"
+    ],
+    "name": {
+      "zh": "兔毛水晶",
+      "en": "Rabbit-hair quartz"
+    },
+    "aliases": [
+      "红兔毛",
+      "黄兔毛",
+      "白兔毛"
+    ],
+    "family": {
+      "zh": "含包裹体石英",
+      "en": "Included quartz"
+    },
+    "hardness": {
+      "zh": "7",
+      "en": "7"
+    },
+    "tint": "#d3af8e",
+    "description": {
+      "zh": "细密、柔软观感的包裹体，像一缕缕绒毛被封存在石英里。",
+      "en": "Fine inclusions create the soft visual texture of tiny tufts within quartz."
+    },
+    "appearance": {
+      "zh": "商业上常见红兔毛、黄兔毛、白兔毛等名称。",
+      "en": "Trade names include red, yellow and white rabbit-hair quartz."
+    },
+    "care": {
+      "zh": "避免高温与磕碰，软布擦拭；裂隙较多时更需谨慎。",
+      "en": "Avoid heat and knocks; wipe softly and take extra care with fractured pieces."
+    },
+    "note": {
+      "zh": "“兔毛”描述外观，不等于包裹体都是金红石。不同颜色样品的包裹体可能不同，需仪器确认。",
+      "en": "The name describes texture, not a guarantee of rutile. Inclusion identity can vary and requires instrumental confirmation."
+    },
+    "sources": [
+      {
+        "label": "GIA · Rabbit-hair quartz",
+        "url": "https://www.gia.edu/gems-gemology/summer-2023-gemnews-special-hair-like-inclusions-quartz"
+      }
+    ],
+    "image": "assets/crystals/rabbit-hair-quartz-raw.png"
+  },
+  {
+    "id": "agate",
+    "category": "quartz",
+    "colors": [
+      "red",
+      "white",
+      "brown"
+    ],
+    "name": {
+      "zh": "玛瑙（含南红）",
+      "en": "Agate & Nanhong"
+    },
+    "aliases": [
+      "南红",
+      "南红玛瑙",
+      "玛瑙",
+      "玉髓",
+      "chalcedony"
+    ],
+    "family": {
+      "zh": "玉髓类",
+      "en": "Chalcedony"
+    },
+    "hardness": {
+      "zh": "6.5–7",
+      "en": "6.5–7"
+    },
+    "tint": "#c48d78",
+    "description": {
+      "zh": "细腻的石英质材料，玛瑙常见条带；南红以红到橙红色调受到喜爱。",
+      "en": "Fine-grained silica material: agate often shows bands, while Nanhong is prized for red to orange-red tones."
+    },
+    "appearance": {
+      "zh": "可见条带、半透明边缘或浓郁红色，不同品种外观差异较大。",
+      "en": "Bands, translucent edges or rich reds, depending on the variety."
+    },
+    "care": {
+      "zh": "避免磕碰与热冲击；对染色或填充材料采用更温和的清洁。",
+      "en": "Avoid impacts and thermal shock; clean dyed or filled material especially gently."
+    },
+    "note": {
+      "zh": "南红作为本条目的品种介绍。颜色鲜艳不等于天然无处理，产地、染色与填充应分别核实。",
+      "en": "Nanhong is covered within this entry. Vivid color does not establish untreated status; check origin, dye and filling separately."
+    },
+    "sources": [
+      {
+        "label": "GIA · Nanhong agate research",
+        "url": "https://www.gia.edu/doc/summer-2021-gems-gemology-v2.pdf"
+      }
+    ],
+    "image": "assets/crystals/agate-raw.png"
+  },
+  {
+    "id": "flower-quartz",
+    "category": "quartz",
+    "colors": [
+      "red",
+      "yellow",
+      "brown"
+    ],
+    "name": {
+      "zh": "胶花水晶",
+      "en": "Flower-inclusion quartz"
+    },
+    "aliases": [
+      "胶花",
+      "hematoid quartz"
+    ],
+    "family": {
+      "zh": "商业名称",
+      "en": "Trade name"
+    },
+    "hardness": {
+      "zh": "以材质鉴定为准",
+      "en": "Confirm material"
+    },
+    "tint": "#c89572",
+    "description": {
+      "zh": "以内部像花瓣、薄片或云雾的视觉效果命名，常见红褐与金黄色调。",
+      "en": "A descriptive trade name for petal-like, sheet-like or cloudy features, often reddish brown or golden."
+    },
+    "appearance": {
+      "zh": "内部片状或裂隙状图案形成层次，具体材质应看鉴定。",
+      "en": "Layered internal patterns; identification must establish the actual material."
+    },
+    "care": {
+      "zh": "避免热冲击、碰撞和超声波；处理情况不明时只做轻柔擦拭。",
+      "en": "Avoid thermal shock, impacts and ultrasonic cleaning; wipe gently when treatment is unknown."
+    },
+    "note": {
+      "zh": "“胶花”并不是标准矿物种，也不凭名字判断一定注胶或一定天然。需分清包裹体、裂隙及染色、填充等情况。",
+      "en": "The name is not a mineral species and proves neither filling nor natural origin. Distinguish inclusions and fractures from dye or filling with evidence."
+    },
+    "sources": [
+      {
+        "label": "GIA · Inclusions and identification",
+        "url": "https://www.gia.edu/gems-gemology/summer-2022-colored-stones-unearthed"
+      }
+    ],
+    "image": "assets/crystals/flower-quartz-raw.png"
+  },
+  {
+    "id": "larimar",
+    "category": "gem",
+    "colors": [
+      "blue",
+      "white"
+    ],
+    "name": {
+      "zh": "海纹石",
+      "en": "Larimar"
+    },
+    "aliases": [
+      "拉利玛",
+      "pectolite"
+    ],
+    "family": {
+      "zh": "针钠钙石",
+      "en": "Pectolite"
+    },
+    "hardness": {
+      "zh": "4.5–5",
+      "en": "4.5–5"
+    },
+    "tint": "#86bdc7",
+    "description": {
+      "zh": "蓝色与白色纹理交错，像浅海中被阳光照亮的水面。",
+      "en": "Blue and white patterns suggest sunlight moving across shallow water."
+    },
+    "appearance": {
+      "zh": "常见天蓝、蓝绿与白色斑纹，多为不透明至半透明。",
+      "en": "Often sky-blue or blue-green with white patterns, opaque to translucent."
+    },
+    "care": {
+      "zh": "避免刮碰和高温，分开收纳，以柔软湿布清洁。",
+      "en": "Protect from scratches and heat; store separately and clean with a soft, damp cloth."
+    },
+    "note": {
+      "zh": "Larimar 是多米尼加蓝色针钠钙石的商业名称，不是海蓝宝。相似蓝白纹理不能单独证明身份。",
+      "en": "Larimar is the trade name for blue pectolite from the Dominican Republic, not aquamarine. Blue-and-white patterns alone do not identify it."
+    },
+    "sources": [
+      {
+        "label": "GIA · Blue pectolite",
+        "url": "https://www.gia.edu/doc/WN89.pdf"
+      }
+    ],
+    "image": "assets/crystals/larimar-raw.png"
+  },
+  {
+    "id": "tourmaline",
+    "category": "gem",
+    "colors": [
+      "pink",
+      "green",
+      "blue",
+      "black",
+      "red",
+      "yellow"
+    ],
+    "name": {
+      "zh": "碧玺",
+      "en": "Tourmaline"
+    },
+    "aliases": [
+      "电气石",
+      "西瓜碧玺",
+      "watermelon tourmaline"
+    ],
+    "family": {
+      "zh": "电气石族",
+      "en": "Tourmaline group"
+    },
+    "hardness": {
+      "zh": "7–7.5",
+      "en": "7–7.5"
+    },
+    "tint": "#9aa687",
+    "description": {
+      "zh": "一个拥有丰富颜色的矿物家族，同一颗晶体也可能有不同色区。",
+      "en": "A mineral group with a broad palette, sometimes showing several color zones in one crystal."
+    },
+    "appearance": {
+      "zh": "粉、红、绿、蓝、黑等色调，亦有双色或多色材料。",
+      "en": "Pink, red, green, blue, black and multicolored material."
+    },
+    "care": {
+      "zh": "避免热冲击与碰撞，裂隙较多或处理不明时不用超声波。",
+      "en": "Avoid thermal shock and impacts; skip ultrasonic cleaning for fractured or treatment-unknown material."
+    },
+    "note": {
+      "zh": "“西瓜碧玺”描述色彩分区。颜色、透明度与处理情况需综合看，不按颜色名称推断产地。",
+      "en": "“Watermelon” describes color zoning. Assess clarity and treatment alongside color; a color name does not establish origin."
+    },
+    "sources": [
+      {
+        "label": "GIA · Tourmaline",
+        "url": "https://www.gia.edu/tourmaline"
+      }
+    ],
+    "image": "assets/crystals/tourmaline-raw.png"
+  },
+  {
+    "id": "garnet",
+    "category": "gem",
+    "colors": [
+      "red",
+      "green",
+      "yellow"
+    ],
+    "name": {
+      "zh": "石榴石",
+      "en": "Garnet"
+    },
+    "aliases": [],
+    "family": {
+      "zh": "石榴石族",
+      "en": "Garnet group"
+    },
+    "hardness": {
+      "zh": "6.5–7.5",
+      "en": "6.5–7.5"
+    },
+    "tint": "#9e5867",
+    "description": {
+      "zh": "熟悉的酒红之外，石榴石家族还有绿色、橙色等丰富色彩。",
+      "en": "Beyond familiar wine-red tones, the garnet group includes green, orange and other colors."
+    },
+    "appearance": {
+      "zh": "透明度与色调随品种变化，深红珠子在弱光下可能显得很暗。",
+      "en": "Color and transparency vary; dark red beads may look nearly black in low light."
+    },
+    "care": {
+      "zh": "避免撞击和热冲击，单独收纳并温和清洁。",
+      "en": "Avoid impacts and thermal shock; store separately and clean gently."
+    },
+    "note": {
+      "zh": "石榴石是矿物族名称，并非都属于同一矿物种。品种、尺寸和净度都会影响观感。",
+      "en": "Garnet is a group, not one mineral species. Variety, size and clarity all influence appearance."
+    },
+    "sources": [
+      {
+        "label": "GIA · Garnet",
+        "url": "https://www.gia.edu/garnet"
+      }
+    ],
+    "image": "assets/crystals/garnet-raw.png"
+  },
+  {
+    "id": "amber",
+    "category": "organic",
+    "colors": [
+      "yellow",
+      "brown",
+      "white"
+    ],
+    "name": {
+      "zh": "琥珀与蜜蜡",
+      "en": "Amber & opaque amber"
+    },
+    "aliases": [
+      "蜜蜡",
+      "琥珀",
+      "mi la"
+    ],
+    "family": {
+      "zh": "化石树脂",
+      "en": "Fossil resin"
+    },
+    "hardness": {
+      "zh": "2–2.5",
+      "en": "2–2.5"
+    },
+    "tint": "#cfad6b",
+    "description": {
+      "zh": "来自古老树脂的有机宝石，可清透，也可呈柔和的不透明质感。",
+      "en": "An organic gem formed from ancient resin, ranging from transparent to softly opaque."
+    },
+    "appearance": {
+      "zh": "常见黄、橙、棕及乳白色；蜜蜡是常用的琥珀商业称呼。",
+      "en": "Yellow, orange, brown and creamy tones; “mi la” is a Chinese trade term for opaque amber."
+    },
+    "care": {
+      "zh": "质软且怕热，远离酒精、香水和清洁溶剂；不用蒸汽或超声波。",
+      "en": "Soft and heat-sensitive: avoid alcohol, perfume, solvents, steam and ultrasonic cleaning."
+    },
+    "note": {
+      "zh": "蜜蜡不是蜂蜡，也不是另一种矿物。询问是否有加热、压制或其他处理，不能靠盐水测试下结论。",
+      "en": "Opaque amber is not beeswax or a separate mineral. Ask about heating, pressing and other treatments; a saltwater test is not conclusive."
+    },
+    "sources": [
+      {
+        "label": "GIA · Amber",
+        "url": "https://www.gia.edu/amber"
+      },
+      {
+        "label": "GIA · Opaque amber research",
+        "url": "https://www.gia.edu/gems-gemology/fall-2019-hydrothermally-treated-amber"
+      },
+      {
+        "label": "GIA · Amber care",
+        "url": "https://www.gia.edu/amber-care-cleaning"
+      }
+    ],
+    "image": "assets/crystals/amber-raw.png"
+  },
+  {
+    "id": "lapis",
+    "category": "ornamental",
+    "colors": [
+      "blue"
+    ],
+    "name": {
+      "zh": "青金石",
+      "en": "Lapis lazuli"
+    },
+    "aliases": [],
+    "family": {
+      "zh": "多矿物岩石",
+      "en": "Mineral aggregate"
+    },
+    "hardness": {
+      "zh": "5–6",
+      "en": "5–6"
+    },
+    "tint": "#6c83ad",
+    "description": {
+      "zh": "浓郁的蓝色中，可能点缀金色细点与白色纹理。",
+      "en": "Rich blue may be scattered with golden flecks and white markings."
+    },
+    "appearance": {
+      "zh": "蓝色主体、黄铁矿细点与方解石白纹的比例会变化。",
+      "en": "The proportions of blue material, pyrite flecks and white calcite vary."
+    },
+    "care": {
+      "zh": "避免酸性清洁剂与长时间浸泡，软布擦拭后擦干。",
+      "en": "Avoid acidic cleaners and prolonged soaking; wipe softly and dry."
+    },
+    "note": {
+      "zh": "青金石是多种矿物组成的岩石，不是单一蓝色晶体。染色、浸蜡等情况需要披露。",
+      "en": "Lapis is a rock containing several minerals, not a single blue crystal. Dyeing or waxing should be disclosed."
+    },
+    "sources": [
+      {
+        "label": "GIA · Lapis lazuli",
+        "url": "https://www.gia.edu/lapis-lazuli"
+      }
+    ],
+    "image": "assets/crystals/lapis-lazuli-raw.png"
+  },
+  {
+    "id": "aventurine",
+    "category": "quartz",
+    "colors": [
+      "green",
+      "red"
+    ],
+    "name": {
+      "zh": "东陵玉",
+      "en": "Aventurine quartz"
+    },
+    "aliases": [
+      "东陵石",
+      "砂金石",
+      "aventurine"
+    ],
+    "family": {
+      "zh": "石英质材料",
+      "en": "Quartz material"
+    },
+    "hardness": {
+      "zh": "6.5–7",
+      "en": "6.5–7"
+    },
+    "tint": "#8fae91",
+    "description": {
+      "zh": "细小片状包裹体带来闪烁感，绿色品种尤为常见。",
+      "en": "Tiny platy inclusions create a subtle sparkle; green material is especially familiar."
+    },
+    "appearance": {
+      "zh": "绿色或其他色调，转动时可见点状闪光。",
+      "en": "Green or other colors with flecks that sparkle as the piece turns."
+    },
+    "care": {
+      "zh": "避免刮碰与高温，温和清洁并分开收纳。",
+      "en": "Avoid scratches and heat; clean gently and store separately."
+    },
+    "note": {
+      "zh": "虽然名称带“玉”，它并非和田玉或翡翠。也应与含闪光颗粒的人造玻璃区分。",
+      "en": "Despite its Chinese “jade” name, it is neither nephrite nor jadeite. Distinguish it from glitter-bearing manufactured glass."
+    },
+    "sources": [
+      {
+        "label": "USGS · Aventurine quartz",
+        "url": "https://pubs.usgs.gov/gip/gemstones/mineral.html"
+      }
+    ],
+    "image": "assets/crystals/aventurine-raw.png"
+  },
+  {
+    "id": "nephrite",
+    "category": "ornamental",
+    "colors": [
+      "white",
+      "green",
+      "brown",
+      "black"
+    ],
+    "name": {
+      "zh": "和田玉",
+      "en": "Nephrite jade"
+    },
+    "aliases": [
+      "软玉",
+      "白玉",
+      "nephrite",
+      "hetian jade",
+      "hotan jade"
+    ],
+    "family": {
+      "zh": "软玉",
+      "en": "Nephrite"
+    },
+    "hardness": {
+      "zh": "6–6.5",
+      "en": "6–6.5"
+    },
+    "tint": "#bdc3a2",
+    "description": {
+      "zh": "以细腻、温润的观感受到喜爱，属于软玉类材料。",
+      "en": "A nephrite jade material appreciated for its fine texture and gentle luster."
+    },
+    "appearance": {
+      "zh": "可见白、青绿、黄褐、深色等，常有油脂般的光泽。",
+      "en": "White, green, yellowish-brown or dark colors, often with a soft, oily luster."
+    },
+    "care": {
+      "zh": "韧性较好仍需防摔，避免强清洁剂，用软布轻擦。",
+      "en": "Though tough, it still needs protection from drops. Avoid harsh cleaners and wipe softly."
+    },
+    "note": {
+      "zh": "“和田玉”作为商品材质名称不自动证明来自新疆和田。产地、皮色及处理情况需分别提供证据。",
+      "en": "The trade name does not by itself establish origin in Hotan, Xinjiang. Geographic origin, surface color and treatment claims need separate evidence."
+    },
+    "sources": [
+      {
+        "label": "GIA · Jade",
+        "url": "https://www.gia.edu/jade"
+      }
+    ],
+    "image": "assets/crystals/nephrite-raw.png"
+  },
+  {
+    "id": "turquoise",
+    "category": "ornamental",
+    "colors": [
+      "blue",
+      "green"
+    ],
+    "name": {
+      "zh": "绿松石",
+      "en": "Turquoise"
+    },
+    "aliases": [],
+    "family": {
+      "zh": "绿松石",
+      "en": "Turquoise"
+    },
+    "hardness": {
+      "zh": "5–6",
+      "en": "5–6"
+    },
+    "tint": "#79b4b1",
+    "description": {
+      "zh": "蓝色到蓝绿色的温柔色调，有些带着深色网纹。",
+      "en": "Blue to greenish-blue tones, sometimes crossed by dark matrix patterns."
+    },
+    "appearance": {
+      "zh": "多为不透明，可见均匀色面或网状纹理。",
+      "en": "Usually opaque, with even color or matrix veining."
+    },
+    "care": {
+      "zh": "避免香水、油污和化学清洁剂；不要长时间浸泡或超声波清洗。",
+      "en": "Avoid perfume, oils, chemicals, prolonged soaking and ultrasonic cleaning."
+    },
+    "note": {
+      "zh": "稳定处理、染色和仿品需要区分。网纹并不单独证明天然或某个产地。",
+      "en": "Distinguish stabilization, dyeing and imitations. Matrix patterns alone establish neither natural origin nor locality."
+    },
+    "sources": [
+      {
+        "label": "GIA · Turquoise",
+        "url": "https://www.gia.edu/turquoise"
+      }
+    ],
+    "image": "assets/crystals/turquoise-raw.png"
+  },
+  {
+    "id": "cinnabar",
+    "category": "ornamental",
+    "colors": [
+      "red"
+    ],
+    "name": {
+      "zh": "朱砂",
+      "en": "Cinnabar"
+    },
+    "aliases": [],
+    "family": {
+      "zh": "硫化汞矿物",
+      "en": "Mercury sulfide"
+    },
+    "hardness": {
+      "zh": "2–2.5（天然矿物）",
+      "en": "2–2.5 (mineral)"
+    },
+    "tint": "#bd6b62",
+    "description": {
+      "zh": "鲜红到暗红的矿物，饰品市场中也有粉末与黏结剂制成的复合材料。",
+      "en": "A red to dark-red mineral; jewelry products can also be composites of powder and binder."
+    },
+    "appearance": {
+      "zh": "天然矿物与压制饰品的光泽、质地可能不同。",
+      "en": "Natural mineral specimens and pressed products can differ in texture and luster."
+    },
+    "care": {
+      "zh": "含汞材料不要打磨、钻孔、加热或放入口中；避免产生粉尘，远离儿童，接触原矿后洗手。",
+      "en": "Do not grind, drill, heat or mouth this mercury-bearing material. Avoid dust, keep away from children and wash hands after handling rough specimens."
+    },
+    "note": {
+      "zh": "先确认是天然矿物还是复合饰品，以及成分说明。不能把颜色深浅、重量或营销百分比当作检测结果。",
+      "en": "Confirm whether a piece is mineral or composite and request composition details. Color, weight and marketing percentages are not laboratory results."
+    },
+    "sources": [
+      {
+        "label": "Oxford · Cinnabar care",
+        "url": "https://mineralcare.web.ox.ac.uk/article/cinnabar"
+      }
+    ],
+    "image": "assets/crystals/cinnabar-raw.png"
+  },
+  {
+    "id": "jadeite",
+    "category": "ornamental",
+    "colors": [
+      "green",
+      "white",
+      "purple"
+    ],
+    "name": {
+      "zh": "翡翠",
+      "en": "Jadeite jade"
+    },
+    "aliases": [
+      "硬玉",
+      "jadeite"
+    ],
+    "family": {
+      "zh": "硬玉质玉石",
+      "en": "Jadeite jade"
+    },
+    "hardness": {
+      "zh": "6.5–7",
+      "en": "6.5–7"
+    },
+    "tint": "#91b6a0",
+    "description": {
+      "zh": "绿色之外，还有白色、紫色等色调，质地与通透感变化丰富。",
+      "en": "Beyond green, jadeite jade includes white and lavender, with varied texture and translucency."
+    },
+    "appearance": {
+      "zh": "细粒集合体，常见半透明至不透明的色面或色带。",
+      "en": "A fine-grained aggregate, commonly translucent to opaque with patches or bands of color."
+    },
+    "care": {
+      "zh": "防磕碰，避免强酸碱；处理情况不明时不用高温或超声波清洗。",
+      "en": "Protect from impacts and strong acids or alkalis; avoid heat and ultrasonic cleaning when treatment is unknown."
+    },
+    "note": {
+      "zh": "常说的 A、B、C 描述处理类别，不是统一的质量等级。购买时看报告对漂白、充填及染色的说明。",
+      "en": "A, B and C describe treatment categories, not a universal quality ranking. Check reporting on bleaching, impregnation and dyeing."
+    },
+    "sources": [
+      {
+        "label": "GIA · Jade treatments",
+        "url": "https://www.gia.edu/jade/buyers-guide"
+      }
+    ],
+    "image": "assets/crystals/jadeite-raw.png"
+  },
+  {
+    "id": "pearl",
+    "category": "organic",
+    "colors": [
+      "white",
+      "pink",
+      "black"
+    ],
+    "name": {
+      "zh": "珍珠",
+      "en": "Pearl"
+    },
+    "aliases": [],
+    "family": {
+      "zh": "生物成因宝石",
+      "en": "Biogenic gem"
+    },
+    "hardness": {
+      "zh": "2.5–4.5",
+      "en": "2.5–4.5"
+    },
+    "tint": "#d7c5b8",
+    "description": {
+      "zh": "由软体动物形成的宝石，柔和光泽来自层层结构与光的相遇。",
+      "en": "A gem formed by mollusks, with a soft luster created by its layered structure."
+    },
+    "appearance": {
+      "zh": "白、奶油、粉色、深色等，既有圆形，也有自由的巴洛克形状。",
+      "en": "White, cream, pink or dark colors, in round and freeform baroque shapes."
+    },
+    "care": {
+      "zh": "最后戴上、最先摘下，避开香水和清洁剂；佩戴后软布擦拭，不浸泡串线。",
+      "en": "Put on last and remove first. Avoid perfume and cleaners; wipe after wear and do not soak strung pearls."
+    },
+    "note": {
+      "zh": "养殖珍珠不是塑料仿珠。天然、养殖与仿制需分清，颜色处理和淡水、海水类别也应说明。",
+      "en": "Cultured pearls are not plastic imitations. Distinguish natural, cultured and imitation products, and ask about color treatment and freshwater or saltwater origin."
+    },
+    "sources": [
+      {
+        "label": "GIA · Pearl",
+        "url": "https://www.gia.edu/pearl"
+      },
+      {
+        "label": "GIA · Pearl care",
+        "url": "https://www.gia.edu/pearl-care-cleaning"
+      }
+    ],
+    "image": "assets/crystals/pearl.png"
+  },
+  {
+    "id": "xiuyu",
+    "category": "ornamental",
+    "colors": [
+      "green",
+      "yellow",
+      "white"
+    ],
+    "name": {
+      "zh": "岫玉",
+      "en": "Xiuyu"
+    },
+    "aliases": [
+      "岫岩玉",
+      "蛇纹石玉",
+      "serpentine",
+      "xiuyan jade"
+    ],
+    "family": {
+      "zh": "常见蛇纹石质玉",
+      "en": "Usually serpentine jade"
+    },
+    "hardness": {
+      "zh": "随组成变化",
+      "en": "Varies by composition"
+    },
+    "tint": "#b0bd84",
+    "description": {
+      "zh": "常见黄绿到浅绿色、温润半透明的玉石材料，需结合具体矿物组成理解。",
+      "en": "Often yellow-green to pale green with soft translucence; identify the actual mineral composition."
+    },
+    "appearance": {
+      "zh": "常见黄绿、浅绿与浅色，通透程度因材料而异。",
+      "en": "Commonly yellow-green, pale green or light-colored, with varying translucency."
+    },
+    "care": {
+      "zh": "避免与较硬的宝石混放，防刮碰与高温，以软布温和清洁。",
+      "en": "Separate from harder gems, avoid scratches and heat, and clean gently with a soft cloth."
+    },
+    "note": {
+      "zh": "市场中的岫玉常为蛇纹石质玉，但岫岩地区也有其他玉石。地域或商品名不能代替报告中的材质名称。",
+      "en": "Xiuyu commonly refers to serpentine jade, but other jade materials occur in Xiuyan. A geographic or trade name does not replace material identification."
+    },
+    "sources": [
+      {
+        "label": "GIA · Xiuyan serpentine",
+        "url": "https://my.gia.edu/gems-gemology/summer-2016-gemnews-polymer-coated-serpentine"
+      }
+    ],
+    "image": "assets/crystals/xiuyu-raw.png"
+  }
+]

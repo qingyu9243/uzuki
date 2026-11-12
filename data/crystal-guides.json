@@ -1,0 +1,195 @@
+[
+  {
+    "id": "basics",
+    "title": {
+      "zh": "水晶基础知识",
+      "en": "Crystal basics"
+    },
+    "intro": {
+      "zh": "先分清材质，再读懂颜色、纹理与硬度。",
+      "en": "Start with the material, then explore color, texture and hardness."
+    },
+    "sections": [
+      {
+        "title": {
+          "zh": "水晶，并不是所有宝石的统称",
+          "en": "“Crystal” is not a mineral identity"
+        },
+        "body": {
+          "zh": "日常说的白水晶、紫水晶、黄水晶属于石英；海蓝宝属于绿柱石，月光石属于长石。黑曜石是天然玻璃，琥珀是化石树脂，珍珠由软体动物形成。本图鉴用大家熟悉的名字帮助查找，同时标明材质类别。",
+          "en": "Clear quartz, amethyst and citrine belong to quartz; aquamarine is beryl and moonstone is feldspar. Obsidian is natural glass, amber is fossil resin and pearls form in mollusks. This library keeps familiar names while showing the underlying material."
+        }
+      },
+      {
+        "title": {
+          "zh": "包裹体、色带和裂隙",
+          "en": "Inclusions, zoning and fractures"
+        },
+        "body": {
+          "zh": "包裹体可以是晶体生长时包含的矿物或流体；色带表现生长阶段的颜色差别；裂隙则影响耐久性。它们可以构成独特的美感，但有纹理不等于天然、没有纹理也不等于假。",
+          "en": "Inclusions can be minerals or fluids enclosed in a crystal. Color zoning records variations during growth, while fractures can affect durability. These features can be beautiful, but texture alone does not establish natural origin."
+        }
+      },
+      {
+        "title": {
+          "zh": "硬度，不等于耐摔",
+          "en": "Hardness is not toughness"
+        },
+        "body": {
+          "zh": "莫氏硬度描述抗刮能力，不是线性的耐用评分。韧性、解理及稳定性也影响佩戴。月光石、紫锂辉即使有一定硬度，仍需特别防磕碰；不要用划玻璃等破坏性方法测试首饰。",
+          "en": "Mohs hardness describes scratch resistance, not a linear durability score. Toughness, cleavage and stability also matter. Moonstone and kunzite need impact protection despite their hardness; do not scratch-test jewelry against glass."
+        }
+      },
+      {
+        "title": {
+          "zh": "天然、合成、仿制与处理",
+          "en": "Natural, synthetic, imitation and treated"
+        },
+        "body": {
+          "zh": "合成材料可具有与天然对应物相近的成分和结构；仿制品只是模拟外观。天然宝石也可能经过加热、染色、充填等处理。“天然”不能自动等同“无处理”，应分别询问。",
+          "en": "Synthetic materials can share the composition and structure of their natural counterparts; imitations copy appearance. Natural gems may also be heated, dyed or filled. Ask separately about origin and treatment."
+        }
+      }
+    ],
+    "sources": [
+      {
+        "label": "GIA · Gem encyclopedia",
+        "url": "https://www.gia.edu/gem-encyclopedia"
+      },
+      {
+        "label": "GIA · Treatments",
+        "url": "https://www.gia.edu/gem-treatment"
+      }
+    ]
+  },
+  {
+    "id": "identification",
+    "title": {
+      "zh": "水晶鉴定",
+      "en": "Understanding identification"
+    },
+    "intro": {
+      "zh": "知道照片能告诉你什么，也知道何时需要检测。",
+      "en": "Know what a photo can show, and when testing is needed."
+    },
+    "sections": [
+      {
+        "title": {
+          "zh": "从描述开始，不急着下结论",
+          "en": "Describe before deciding"
+        },
+        "body": {
+          "zh": "照片适合初步记录颜色、形状、纹理和可见缺陷，但光线与后期会改变观感。触感冰凉、重量、气泡或某一种纹理都不能独立完成鉴定；原石图片也不能证明一串珠子的材质。",
+          "en": "Photos can document color, shape, texture and visible damage, but lighting and editing change appearance. Coolness, weight, bubbles or a single inclusion are not conclusive tests. A rough specimen photo does not authenticate a strand of beads."
+        }
+      },
+      {
+        "title": {
+          "zh": "商业名称需要翻译成材质",
+          "en": "Translate trade names into materials"
+        },
+        "body": {
+          "zh": "看到超七、激光23、胶花、草莓晶等名称时，先问主体是什么、是否处理、包裹体说法有没有检测依据。鉴定报告可能只写石英或其他材质名称，不会替营销名称背书。",
+          "en": "For Super Seven, Auralite-23, flower-inclusion or strawberry quartz, ask about the host material, treatments and evidence for inclusion claims. A report may identify quartz or another material without validating a marketing name."
+        }
+      },
+      {
+        "title": {
+          "zh": "读报告，也核对实物",
+          "en": "Read the report and match the piece"
+        },
+        "body": {
+          "zh": "核对检测机构、报告编号、日期、照片、重量与尺寸，注意检测对象是一颗珠子还是整件饰品，并从机构官方渠道核验。身份报告不等于估价，也不保证每个产地或处理问题都已得到结论。",
+          "en": "Check the laboratory, report number, date, photograph, weight and dimensions. Note whether it covers one bead or the complete piece, and verify through the laboratory. Identification is not valuation, nor a guarantee that every origin or treatment question is resolved."
+        }
+      },
+      {
+        "title": {
+          "zh": "把不确定留给专业检测",
+          "en": "Use a laboratory for uncertainty"
+        },
+        "body": {
+          "zh": "重要购买或材质有疑问时，选择能检测相应材料的独立实验室。不要用火烧、酸洗、磨粉或划伤等方式自测；朱砂等含汞材料尤其不要加热或加工。",
+          "en": "For an important purchase or uncertain material, use an independent laboratory with the relevant capability. Avoid burning, acids, powdering or scratching as home tests; do not heat or work mercury-bearing materials such as cinnabar."
+        }
+      }
+    ],
+    "sources": [
+      {
+        "label": "GIA · Synthetic quartz case study",
+        "url": "https://www.gia.edu/gems-gemology/winter-2015-labnotes-synthetic-rock-crystal-quartz-bangle-unusual-inclusions"
+      },
+      {
+        "label": "GIA · Identification services",
+        "url": "https://www.gia.edu/gem-lab-service/colored-stone"
+      },
+      {
+        "label": "Oxford · Cinnabar",
+        "url": "https://mineralcare.web.ox.ac.uk/article/cinnabar"
+      }
+    ]
+  },
+  {
+    "id": "buying",
+    "title": {
+      "zh": "水晶怎么买",
+      "en": "Choosing a piece"
+    },
+    "intro": {
+      "zh": "从喜欢与适合开始，把问题问清楚。",
+      "en": "Begin with what you love and what suits your everyday life."
+    },
+    "sections": [
+      {
+        "title": {
+          "zh": "先想怎么佩戴",
+          "en": "Start with how you will wear it"
+        },
+        "body": {
+          "zh": "先选喜欢的颜色，再考虑日常佩戴还是偶尔搭配。看珠径、手围、重量、串绳与配件；同样标注8毫米，整串的重量与贴合感仍可能不同。易磕碰的生活场景需要更谨慎选择材质。",
+          "en": "Choose colors you enjoy, then consider everyday versus occasional wear. Check bead diameter, wrist size, weight, cord and findings. Strands with the same bead diameter can feel different; choose with your daily activities in mind."
+        }
+      },
+      {
+        "title": {
+          "zh": "请卖家给具体信息",
+          "en": "Ask for specifics"
+        },
+        "body": {
+          "zh": "询问准确材质、天然或合成、处理方式、实际尺寸、瑕疵、是否有适用报告及退换条件。原产地和“收藏级”等说法要有依据；不要因为一个漂亮商业名称就跳过这些问题。",
+          "en": "Ask for the material, natural or synthetic origin, treatments, dimensions, defects, relevant reports and return terms. Geographic origin and claims such as “collector grade” need supporting evidence."
+        }
+      },
+      {
+        "title": {
+          "zh": "比较实际商品",
+          "en": "Compare the actual pieces"
+        },
+        "body": {
+          "zh": "尽量看中性光下的实物照片与转动视频，留意透光与弱光下的变化。比较同类材质、尺寸及处理情况；本图鉴的参考图片展示材质特点，不代表你将收到的商品。",
+          "en": "Request actual-item photos in neutral light and a turning video. Compare similar materials, sizes and treatments. Library images illustrate materials; they do not show the exact item you will receive."
+        }
+      },
+      {
+        "title": {
+          "zh": "把预算花在你在意的地方",
+          "en": "Spend on what matters to you"
+        },
+        "body": {
+          "zh": "优先选择你喜欢的颜色、舒适的尺寸、可靠的工艺与清楚的信息。天然不等于完美，无处理也不自动等于更适合；不把健康功效、招财承诺或保值说法当作购买依据。",
+          "en": "Prioritize color, comfort, workmanship and clear information. Natural does not mean flawless, and untreated does not automatically mean better suited to you. Do not base a purchase on health, wealth or investment promises."
+        }
+      }
+    ],
+    "sources": [
+      {
+        "label": "GIA · Gem treatments",
+        "url": "https://www.gia.edu/gem-treatment"
+      },
+      {
+        "label": "GIA · Jade buying guide",
+        "url": "https://www.gia.edu/jade/buyers-guide"
+      }
+    ]
+  }
+]

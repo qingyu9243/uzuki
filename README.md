@@ -111,25 +111,27 @@ The transparent atlas is `assets/flowers/reference-crochet-v1.png`; generation p
 
 ## Crystal library
 
-Open `crystals.html` for the Chinese-language six-stone guide, with English names,
-color filters, native expandable material/care notes, and links to the bracelet
-studio. Home navigation and the bracelet header link to the library. User-provided specimen images
-are visual references, not product photography; supplier origin and treatment are
-not asserted. Mineral references link to GIA. All entries remain readable without JS.
+`crystals.html` (Chinese) and `crystals-en.html` (English) contain 30 material
+entries and three guides: basics, identification and choosing a piece. Home and
+bracelet navigation default to English. All content is readable without JS.
 
-### Bilingual library
+Search supports Chinese/English names and aliases (green phantom → phantom,
+Nanhong → agate). Category, color and search combine; `category`, `color` and `q`
+URL parameters survive refresh and language switching, alongside the anchor.
+All 30 entries use user-provided transparent PNG references, including generated
+material illustrations. Image dimensions are read from each PNG at build time;
+cards load images lazily. Listing a material does not assert current stock.
+References are linked within entries and guides; trade names are distinguished
+from mineral identities.
 
-`crystals.html` is Chinese; `crystals-en.html` is English. Both are complete static
-pages readable without JavaScript. The language switch preserves the color filter
-in `?color=white` (or pink/purple/yellow/blue), as well as the section anchor.
-The English main site and bracelet studio link to the English library by default.
+### Editing and building
 
-Edit the shared layout and Chinese content in `data/crystals.template.html`, and
-English translations in `data/crystals-en.json`, then run:
+- `data/crystals.json`: bilingual material records, categories, aliases, sources
+  and optional image paths.
+- `data/crystal-guides.json`: bilingual guide text and references.
+- `data/crystals.template.html`: shared page layout and Chinese interface.
+- `data/crystals-en.json`: English interface translations.
 
-```sh
-python3 scripts/build-crystals.py
-```
-
-Commit both generated HTML pages with source changes. Both languages share
-`crystals.css` and `crystals.js`; no server-side language routing is required.
+Run `python3 scripts/build-crystals.py` after editing these files and commit both
+generated pages. Shared CSS/JS need no build. Run the interaction/data checks with
+`node --test tests/crystal-library.test.cjs`.
