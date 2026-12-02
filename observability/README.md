@@ -16,8 +16,9 @@ through an authenticated server-side Collector to the same Grafana stack.
    metrics/logs/traces retention is 14 days. Check your portal for actual quotas
    and Frontend Observability retention. These are shared stack allowances.
 2. Open **Frontend → Frontend Apps → Create new**. App name: `uzuki-web`.
-   Configure the allowed origin `https://qingyu9243.github.io` (origins have no
-   `/uzuki/` path). Add your custom domain separately if applicable.
+   Configure the allowed origins `https://uzuki.studio` and
+   `https://qingyu9243.github.io` (origins have no `/uzuki/` path).
+   GitHub Pages currently redirects to the custom domain `uzuki.studio`.
 3. Copy the public collector URL from **Web SDK Configuration**. In `config.js`,
    fill `collectorUrl`, verify `allowedHosts`, then set `enabled: true`.
    This URL is intentionally public. Never insert Grafana API tokens, OTLP
@@ -81,7 +82,7 @@ add server-side OTel Metrics when you need PromQL counters and histograms.
 
 ## Privacy and usage
 
-Collection is enabled for `qingyu9243.github.io` using the configured public
+Collection is enabled for `uzuki.studio` and `qingyu9243.github.io` using the configured public
 collector URL and limited to configured hostnames. DNT and GPC
 prevent initialization. Console capture, replay, DOM click-text capture, user
 identity and geolocation are not enabled. Only known business attributes pass

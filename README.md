@@ -140,7 +140,7 @@ generated pages. Shared CSS/JS need no build. Run the interaction/data checks wi
 
 Grafana Cloud Free integration collects traffic events, successful studio actions,
 Web Vitals, browser exceptions and OpenTelemetry fetch/XHR traces. Collection is
-enabled for `qingyu9243.github.io` with the configured public collector URL. See
+enabled for `uzuki.studio` and `qingyu9243.github.io` with the configured public collector URL. See
 [setup, dashboard import and extension guide](observability/README.md).
 
 Run `npm ci`, `npm run build` and `npm test` after telemetry changes. The Pages
