@@ -27,13 +27,17 @@ through an authenticated server-side Collector to the same Grafana stack.
    `main` when ready to deploy via the existing GitHub Pages workflow.
 5. Visit the live website, save a bracelet and a bouquet, and add a bouquet to
    the bag. In Frontend Apps, check sessions, errors and Web Vitals. In Explore,
-   select the frontend Loki datasource and start with `{app_name="uzuki-web"}`.
+   select the frontend Loki datasource and start with `{service_name="uzuki-web"}`.
 6. Import `dashboard.json` through **Dashboards → New → Import** and choose that
-   Loki datasource. Confirm a raw record uses `logfmt` and fields `kind`,
-   `event_name`, `event_data_page`, `session_id` and `app_environment`. The JSON
-   uses Alloy's standard Faro field mapping. If your hosted collector differs,
-   adjust the selector/parser/field names before using the panels. No live
-   datasource or cloud dashboard has been configured or verified yet.
+   Loki datasource (`grafanacloud-pluckyfern795-logs` in the current stack).
+   A live measurement confirms indexed labels `service_name`,
+   `deployment_environment_name` and `kind`; the body uses logfmt, with
+   `type=web-vitals`, `lcp`, `time_to_first_byte`, `page_id` and `session_id`.
+   `app_name` exists in the body but is not an indexed label. The dashboard
+   now uses the verified index labels. Business-event and custom measurement
+   fields still need checking against their respective live records. The
+   dashboard JSON is prepared locally; importing it into Cloud is a separate step.
+
 
 Official [frontend setup instructions](https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-applications/frontend-observability/get-started/instrument-javascript/).
 
@@ -62,7 +66,11 @@ The actions panel shows independent counts, not an ordered conversion funnel.
 Web Vitals can arrive on page hide, and unsupported metrics will be absent.
 A static site has no backend service spans; fetch/XHR spans appear only when the
 page actually makes those calls. Use Frontend Observability for Core Web Vitals
-and trace drilldowns; the custom dashboard covers traffic/actions/export timing.
+and trace drilldowns; the custom dashboard also covers traffic/actions/export
+timing and p75 LCP, INP, CLS and TTFB by page. Initial traffic includes our
+Chrome Headless validation sessions. A single test LCP is not a representative
+measurement of real-user performance. INP requires qualifying interactions;
+other Web Vitals may only arrive when the page becomes hidden.
 
 ## Extend without changing the provider integration
 

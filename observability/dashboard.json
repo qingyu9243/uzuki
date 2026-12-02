@@ -11,7 +11,7 @@
   "uid": "uzuki-observability",
   "title": "Uzuki \u2014 Traffic & Observability",
   "schemaVersion": 39,
-  "version": 1,
+  "version": 2,
   "editable": true,
   "tags": [
     "uzuki",
@@ -41,13 +41,13 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum(count_over_time({app_name=\"uzuki-web\"} | logfmt | app_environment=\"production\" | kind=\"event\" | event_name=\"page_view\" [$__range]))",
+          "expr": "sum(count_over_time({service_name=\"uzuki-web\", deployment_environment_name=\"production\"} | logfmt | kind=\"event\" | event_name=\"page_view\" [$__range]))",
           "queryType": "instant",
           "datasource": {
             "type": "loki",
             "uid": "${DS_LOKI}"
           },
-          "legendFormat": "{{event_data_page}}{{event_name}}{{event_data_source}}"
+          "legendFormat": "{{service_name}}"
         }
       ],
       "fieldConfig": {
@@ -87,13 +87,13 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "count(sum by (session_id) (count_over_time({app_name=\"uzuki-web\"} | logfmt | app_environment=\"production\" | kind=\"event\" | event_name=\"page_view\" [$__range])))",
+          "expr": "count(sum by (session_id) (count_over_time({service_name=\"uzuki-web\", deployment_environment_name=\"production\"} | logfmt | kind=\"event\" | event_name=\"page_view\" [$__range])))",
           "queryType": "instant",
           "datasource": {
             "type": "loki",
             "uid": "${DS_LOKI}"
           },
-          "legendFormat": "{{event_data_page}}{{event_name}}{{event_data_source}}"
+          "legendFormat": "{{service_name}}"
         }
       ],
       "fieldConfig": {
@@ -133,13 +133,13 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum(count_over_time({app_name=\"uzuki-web\"} | logfmt | app_environment=\"production\" | kind=\"event\" | event_name=\"design_saved\" [$__range]))",
+          "expr": "sum(count_over_time({service_name=\"uzuki-web\", deployment_environment_name=\"production\"} | logfmt | kind=\"event\" | event_name=\"design_saved\" [$__range]))",
           "queryType": "instant",
           "datasource": {
             "type": "loki",
             "uid": "${DS_LOKI}"
           },
-          "legendFormat": "{{event_data_page}}{{event_name}}{{event_data_source}}"
+          "legendFormat": "{{service_name}}"
         }
       ],
       "fieldConfig": {
@@ -179,13 +179,13 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum(count_over_time({app_name=\"uzuki-web\"} | logfmt | app_environment=\"production\" | kind=\"exception\" [$__range]))",
+          "expr": "sum(count_over_time({service_name=\"uzuki-web\", deployment_environment_name=\"production\"} | logfmt | kind=\"exception\" [$__range]))",
           "queryType": "instant",
           "datasource": {
             "type": "loki",
             "uid": "${DS_LOKI}"
           },
-          "legendFormat": "{{event_data_page}}{{event_name}}{{event_data_source}}"
+          "legendFormat": "{{service_name}}"
         }
       ],
       "fieldConfig": {
@@ -225,13 +225,13 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum by (event_data_page) (count_over_time({app_name=\"uzuki-web\"} | logfmt | app_environment=\"production\" | kind=\"event\" | event_name=\"page_view\" [$__auto]))",
+          "expr": "sum by (event_data_page) (count_over_time({service_name=\"uzuki-web\", deployment_environment_name=\"production\"} | logfmt | kind=\"event\" | event_name=\"page_view\" [$__auto]))",
           "queryType": "range",
           "datasource": {
             "type": "loki",
             "uid": "${DS_LOKI}"
           },
-          "legendFormat": "{{event_data_page}}{{event_name}}{{event_data_source}}"
+          "legendFormat": "{{event_data_page}}"
         }
       ],
       "fieldConfig": {
@@ -260,13 +260,13 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum by (event_data_source) (count_over_time({app_name=\"uzuki-web\"} | logfmt | app_environment=\"production\" | kind=\"event\" | event_name=\"page_view\" [$__range]))",
+          "expr": "sum by (event_data_source) (count_over_time({service_name=\"uzuki-web\", deployment_environment_name=\"production\"} | logfmt | kind=\"event\" | event_name=\"page_view\" [$__range]))",
           "queryType": "instant",
           "datasource": {
             "type": "loki",
             "uid": "${DS_LOKI}"
           },
-          "legendFormat": "{{event_data_page}}{{event_name}}{{event_data_source}}"
+          "legendFormat": "{{event_data_source}}"
         }
       ],
       "fieldConfig": {
@@ -295,13 +295,13 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum by (event_name) (count_over_time({app_name=\"uzuki-web\"} | logfmt | app_environment=\"production\" | kind=\"event\" | event_name=~\"design_saved|design_exported|design_bag_added|outbound_click|workshop_click\" [$__range]))",
+          "expr": "sum by (event_name) (count_over_time({service_name=\"uzuki-web\", deployment_environment_name=\"production\"} | logfmt | kind=\"event\" | event_name=~\"design_saved|design_exported|design_bag_added|outbound_click|workshop_click\" [$__range]))",
           "queryType": "instant",
           "datasource": {
             "type": "loki",
             "uid": "${DS_LOKI}"
           },
-          "legendFormat": "{{event_data_page}}{{event_name}}{{event_data_source}}"
+          "legendFormat": "{{event_name}}"
         }
       ],
       "fieldConfig": {
@@ -330,13 +330,13 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum by (event_data_operation) (count_over_time({app_name=\"uzuki-web\"} | logfmt | app_environment=\"production\" | kind=\"event\" | event_name=\"operation_failed\" [$__auto]))",
+          "expr": "sum by (event_data_operation) (count_over_time({service_name=\"uzuki-web\", deployment_environment_name=\"production\"} | logfmt | kind=\"event\" | event_name=\"operation_failed\" [$__auto]))",
           "queryType": "range",
           "datasource": {
             "type": "loki",
             "uid": "${DS_LOKI}"
           },
-          "legendFormat": "{{event_data_page}}{{event_name}}{{event_data_source}}"
+          "legendFormat": "{{event_data_operation}}"
         }
       ],
       "fieldConfig": {
@@ -365,13 +365,13 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "quantile_over_time(0.75, {app_name=\"uzuki-web\"} | logfmt | app_environment=\"production\" | kind=\"measurement\" | type=\"design_export_duration_ms\" | unwrap value | __error__=\"\" [$__auto])",
+          "expr": "quantile_over_time(0.75, {service_name=\"uzuki-web\", deployment_environment_name=\"production\"} | logfmt | kind=\"measurement\" | type=\"design_export_duration_ms\" | unwrap value | __error__=\"\" [$__auto])",
           "queryType": "range",
           "datasource": {
             "type": "loki",
             "uid": "${DS_LOKI}"
           },
-          "legendFormat": "{{event_data_page}}{{event_name}}{{event_data_source}}"
+          "legendFormat": "Export p75"
         }
       ],
       "fieldConfig": {
@@ -400,18 +400,158 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "{app_name=\"uzuki-web\"} | logfmt | app_environment=\"production\" | kind=\"exception\"",
+          "expr": "{service_name=\"uzuki-web\", deployment_environment_name=\"production\"} | logfmt | kind=\"exception\"",
           "queryType": "range",
           "datasource": {
             "type": "loki",
             "uid": "${DS_LOKI}"
           },
-          "legendFormat": "{{event_data_page}}{{event_name}}{{event_data_source}}"
+          "legendFormat": "{{service_name}}"
         }
       ],
       "fieldConfig": {
         "defaults": {
           "unit": "short",
+          "noValue": "No data"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 11,
+      "title": "LCP p75 by page",
+      "type": "timeseries",
+      "datasource": {
+        "type": "loki",
+        "uid": "${DS_LOKI}"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 29
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "quantile_over_time(0.75, {service_name=\"uzuki-web\", deployment_environment_name=\"production\", kind=\"measurement\"} | logfmt | type=\"web-vitals\" | lcp!=\"\" | unwrap lcp | __error__=\"\" [$__auto]) by (page_id)",
+          "queryType": "range",
+          "datasource": {
+            "type": "loki",
+            "uid": "${DS_LOKI}"
+          },
+          "legendFormat": "{{page_id}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "noValue": "No data"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 12,
+      "title": "INP p75 by page",
+      "type": "timeseries",
+      "datasource": {
+        "type": "loki",
+        "uid": "${DS_LOKI}"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 29
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "quantile_over_time(0.75, {service_name=\"uzuki-web\", deployment_environment_name=\"production\", kind=\"measurement\"} | logfmt | type=\"web-vitals\" | inp!=\"\" | unwrap inp | __error__=\"\" [$__auto]) by (page_id)",
+          "queryType": "range",
+          "datasource": {
+            "type": "loki",
+            "uid": "${DS_LOKI}"
+          },
+          "legendFormat": "{{page_id}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "noValue": "No data"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 13,
+      "title": "CLS p75 by page",
+      "type": "timeseries",
+      "datasource": {
+        "type": "loki",
+        "uid": "${DS_LOKI}"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 37
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "quantile_over_time(0.75, {service_name=\"uzuki-web\", deployment_environment_name=\"production\", kind=\"measurement\"} | logfmt | type=\"web-vitals\" | cls!=\"\" | unwrap cls | __error__=\"\" [$__auto]) by (page_id)",
+          "queryType": "range",
+          "datasource": {
+            "type": "loki",
+            "uid": "${DS_LOKI}"
+          },
+          "legendFormat": "{{page_id}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "No data"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 14,
+      "title": "TTFB p75 by page",
+      "type": "timeseries",
+      "datasource": {
+        "type": "loki",
+        "uid": "${DS_LOKI}"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 37
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "quantile_over_time(0.75, {service_name=\"uzuki-web\", deployment_environment_name=\"production\", kind=\"measurement\"} | logfmt | type=\"web-vitals\" | time_to_first_byte!=\"\" | unwrap time_to_first_byte | __error__=\"\" [$__auto]) by (page_id)",
+          "queryType": "range",
+          "datasource": {
+            "type": "loki",
+            "uid": "${DS_LOKI}"
+          },
+          "legendFormat": "{{page_id}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
           "noValue": "No data"
         },
         "overrides": []
@@ -425,5 +565,5 @@
   "templating": {
     "list": []
   },
-  "description": "Initial Faro logfmt dashboard. Select your frontend Loki datasource on import. Validate stream labels and parsed fields in Explore after the first live event. Performance and trace drilldowns are in Frontend Observability."
+  "description": "Cloud index labels verified from a production log: service_name, deployment_environment_name, kind. Log bodies use Faro logfmt. Select the frontend Loki datasource on import. Business-event fields still require verification from a live event. Headless validation traffic is included."
 }
