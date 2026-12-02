@@ -111,7 +111,8 @@ document.querySelector("#shuffle-button").addEventListener("click", () => {
 document.querySelector("#save-button").addEventListener("click", () => {
   const design = { flowers: selectedFlowers, wrap: currentWrap, seed, stemCount, ribbon, savedAt: new Date().toISOString() };
   try { localStorage.setItem("uzuki-bouquet", JSON.stringify(design)); }
-  catch { note.textContent='Could not save in this browser. Please allow browser storage and try again.';return; }
+  catch { window.uzukiTelemetry?.event('operation_failed',{studio:'homepage',operation:'save',reason:'storage'});note.textContent='Could not save in this browser. Please allow browser storage and try again.';return; }
+  window.uzukiTelemetry?.event('design_saved',{studio:'homepage'});
   note.textContent = "saved in this browser · ready to bring to the flower bar";
 });
 

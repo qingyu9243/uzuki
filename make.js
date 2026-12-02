@@ -170,8 +170,9 @@
   $('design-name').addEventListener('change',()=>{if(nameBefore && nameBefore!==snapshot()){undo.push(nameBefore);redo=[];render();}});
   $('wrist').addEventListener('input',()=>{if(!wristBefore)wristBefore=snapshot();state.wrist=Number($('wrist').value);render();dirty();});
   $('wrist').addEventListener('change',()=>{if(wristBefore&&wristBefore!==snapshot()){undo.push(wristBefore);redo=[];}wristBefore='';render();});
-  $('save-design').addEventListener('click',()=>{try {localStorage.setItem(KEY,snapshot());savedJSON=snapshot();message('Saved in this browser · come back whenever you like.');}catch{message('Saving is unavailable in this browser. Download a design card to keep your creation.');}});
+  $('save-design').addEventListener('click',()=>{try {localStorage.setItem(KEY,snapshot());savedJSON=snapshot();message('Saved in this browser · come back whenever you like.');window.uzukiTelemetry?.event('design_saved',{studio:'bracelet'});}catch{window.uzukiTelemetry?.event('operation_failed',{studio:'bracelet',operation:'save',reason:'storage'});message('Saving is unavailable in this browser. Download a design card to keep your creation.');}});
   $('export-design').addEventListener('click',async ()=>{
+    const elapsed=window.uzukiTelemetry?.startTimer();
     const exportState=JSON.parse(snapshot());
     const totals=counts(exportState.beads);
     const rows=Math.ceil(totals.length/2), footerY=Math.max(1360,1100+rows*53);
@@ -182,7 +183,7 @@
     const images=new Map(await Promise.all(sources.map(async src=>[src,await loadImage(src)])));
 
     const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=footerY+180;const ctx=canvas.getContext('2d');
-    if(!ctx){message('Image export is unavailable in this browser. Try saving your design instead.');return;}
+    if(!ctx){window.uzukiTelemetry?.event('operation_failed',{studio:'bracelet',operation:'export',reason:'export'});message('Image export is unavailable in this browser. Try saving your design instead.');return;}
     ctx.fillStyle='#f8f5ee';ctx.fillRect(0,0,1200,canvas.height);ctx.fillStyle='#53614d';ctx.font='300 46px "Josefin Sans", sans-serif';ctx.letterSpacing='3.68px';ctx.fillText('uzuki',80,95);ctx.letterSpacing='0px';ctx.font='18px "DM Sans", sans-serif' ;ctx.fillText('THE BEAD STUDIO / MADE BY YOU',80,143);
     ctx.font='51px "DM Sans", sans-serif' ;let title=exportState.name.trim()||'My little ritual';while(ctx.measureText(title).width>1040&&title.length>1)title=title.slice(0,-2)+'…';ctx.fillText(title,80,230);
     ctx.fillStyle='#edf0e5';ctx.fillRect(80,280,1040,650);const g=geometry(exportState.beads),scale=235/g.displayRadius;
@@ -195,8 +196,8 @@
     ctx.font='17px "DM Sans", sans-serif' ;totals.forEach((m,i)=>{const x=i%2?640:80,y=1060+Math.floor(i/2)*53;ctx.fillStyle=m.color;ctx.beginPath();ctx.arc(x+10,y-6,10,0,Math.PI*2);ctx.fill();ctx.fillStyle='#53614d';ctx.fillText(`${m.name} · ${m.size} mm × ${m.count}`,x+35,y);});
     ctx.font='24px "DM Sans", sans-serif' ;ctx.fillText('Designed slowly. Kept close.',80,footerY);ctx.font='16px "DM Sans", sans-serif' ;ctx.fillText('AI reference imagery · simulated sizes · not verified product photos.',80,footerY+48);ctx.fillText('Bring your design to a Uzuki workshop.',80,footerY+80);
     const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
-    ((blob)=>{if(!blob){message('The image could not be created. Please try again.');return;}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`uzuki-${(exportState.name||'bracelet').replace(/[^a-z0-9_-]+/gi,'-').slice(0,48)}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);message('Design card downloaded · your colors, beads & little details.');})(blob);
-    } catch { message('Image export could not finish. Please try again from the local preview server.'); }
+    ((blob)=>{if(!blob){window.uzukiTelemetry?.event('operation_failed',{studio:'bracelet',operation:'export',reason:'export'});message('The image could not be created. Please try again.');return;}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`uzuki-${(exportState.name||'bracelet').replace(/[^a-z0-9_-]+/gi,'-').slice(0,48)}.png`;a.click();window.uzukiTelemetry?.event('design_exported',{studio:'bracelet'});if(elapsed)window.uzukiTelemetry?.metric('design_export_duration_ms',elapsed(),{studio:'bracelet'});setTimeout(()=>URL.revokeObjectURL(url),1000);message('Design card downloaded · your colors, beads & little details.');})(blob);
+    } catch { window.uzukiTelemetry?.event('operation_failed',{studio:'bracelet',operation:'export',reason:'export'});message('Image export could not finish. Please try again from the local preview server.'); }
     finally { $('export-design').disabled=!state.beads.length; }
   });
   render();if(initialMessage)message(initialMessage);

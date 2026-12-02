@@ -386,7 +386,7 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'){if(drag)end
 $('#stage').addEventListener('click',event=>{if(suppressStageClick){suppressStageClick=false;return;}if(!event.target.closest('button')&&!drag){selectedStem=null;renderArrangement();}});
 $('#edit-message').onclick=()=>{$('#message-input').value=state.message;$('#message-dialog').showModal();$('#message-input').focus();};
 $('#apply-message').onclick=()=>{state.message=$('#message-input').value.trim().slice(0,180);$('#message-dialog').close();render();announce('Your message card is ready.');};
-$('#save').onclick=()=>{if(write(storageKey,state))announce('Design saved in this browser. Use ♡ at the top to load it.');};
+$('#save').onclick=()=>{if(write(storageKey,state)){announce('Design saved in this browser. Use ♡ at the top to load it.');window.uzukiTelemetry?.event('design_saved',{studio:'bouquet'});}else window.uzukiTelemetry?.event('operation_failed',{studio:'bouquet',operation:'save',reason:'storage'});};
 $('#load-design').onclick=()=>{const saved=sanitize(read(storageKey));if(!saved){announce('No saved bouquet yet. Create one and choose Save Design.');return;}arrangementHistory=[];selectedStem=null;state=saved;activePreset='';render();announce('Your saved bouquet is back.');};
 function renderBag(){
  $('#bag-count').textContent=bag.length;
@@ -394,7 +394,7 @@ function renderBag(){
  if(!bag.length){const p=document.createElement('p');p.textContent='Your design bag is waiting for its first bouquet.';content.append(p);}
  bag.forEach((design,i)=>{const div=document.createElement('div');div.className='bag-item';const title=document.createElement('strong');title.textContent=`Bouquet ${i+1}`;const remove=document.createElement('button');remove.textContent='Remove';remove.setAttribute('aria-label',`Remove bouquet ${i+1} from bag`);remove.onclick=()=>{const next=bag.filter((_,n)=>n!==i);if(write(`${storageKey}-bag`,next)){bag=next;renderBag();}};const p=document.createElement('p');p.textContent=flowers.filter(f=>design.counts[f.id]).map(f=>`${design.counts[f.id]} × ${f.name}`).join(' · ');const note=document.createElement('p');note.textContent=design.message;div.append(title,remove,p,note);content.append(div);});
 }
-$('#add-bag').onclick=()=>{if(!count())return;if(bag.length>=20){announce('Your bag holds 20 designs. Remove one to make room.');return;}const next=[...bag,structuredClone(state)];if(write(`${storageKey}-bag`,next)){bag=next;renderBag();$('#bag-dialog').showModal();announce('Your bouquet was added to your design bag.');}};
+$('#add-bag').onclick=()=>{if(!count())return;if(bag.length>=20){announce('Your bag holds 20 designs. Remove one to make room.');return;}const next=[...bag,structuredClone(state)];if(write(`${storageKey}-bag`,next)){bag=next;renderBag();$('#bag-dialog').showModal();announce('Your bouquet was added to your design bag.');window.uzukiTelemetry?.event('design_bag_added',{studio:'bouquet'});}else window.uzukiTelemetry?.event('operation_failed',{studio:'bouquet',operation:'bag',reason:'storage'});};
 $('#open-bag').onclick=()=>{renderBag();$('#bag-dialog').showModal();};$('#close-bag').onclick=()=>$('#bag-dialog').close();
 // Saved designs are loaded explicitly with the heart button; refresh starts with the first recipe.
 const storedBag=read(`${storageKey}-bag`);if(Array.isArray(storedBag))bag=storedBag.slice(0,20).map(sanitize).filter(Boolean);

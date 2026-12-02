@@ -16,3 +16,7 @@ build/
 
 # Logs
 *.log
+
+# Browser verification output
+test-results/
+playwright-report/

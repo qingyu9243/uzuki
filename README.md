@@ -135,3 +135,13 @@ from mineral identities.
 Run `python3 scripts/build-crystals.py` after editing these files and commit both
 generated pages. Shared CSS/JS need no build. Run the interaction/data checks with
 `node --test tests/crystal-library.test.cjs`.
+
+## Observability
+
+Grafana Cloud Free integration collects traffic events, successful studio actions,
+Web Vitals, browser exceptions and OpenTelemetry fetch/XHR traces. Collection is
+enabled for `qingyu9243.github.io` with the configured public collector URL. See
+[setup, dashboard import and extension guide](observability/README.md).
+
+Run `npm ci`, `npm run build` and `npm test` after telemetry changes. The Pages
+workflow now verifies and publishes `dist/`; direct local HTML previews still work.
